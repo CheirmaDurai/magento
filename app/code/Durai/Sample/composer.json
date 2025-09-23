@@ -1,0 +1,14 @@
+{
+    "name": "durai/module-sample",
+    "description": "N/A",
+    "type": "magento2-module",
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Durai\\Sample\\": ""
+        }
+    }
+}
+
