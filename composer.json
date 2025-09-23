@@ -18,7 +18,7 @@
     },
     "version": "2.4.8-p2",
     "require": {
-        "durai/module-test": "^1.0",
+        "durai/module-test": "^0.0.1",
         "magento/composer-dependency-version-audit-plugin": "~0.1",
         "magento/composer-root-update-plugin": "^2.0.4",
         "magento/module-bundle-sample-data": "100.4.*",

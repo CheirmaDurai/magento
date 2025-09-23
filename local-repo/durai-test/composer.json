@@ -3,6 +3,9 @@
     "description": "N/A",
     "type": "magento2-module",
     "version": "0.0.1",
+    "require": {
+        "php": "~7.4||~8.2"
+    },
     "autoload": {
         "files": [
             "registration.php"
