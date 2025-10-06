@@ -3,6 +3,7 @@
 namespace Durai\Sample\Example;
 
 use Durai\Sample\Example\Shared;
+use Durai\Sample\Example\NonShared;
 
 class ClassA
 {
@@ -11,14 +12,17 @@ class ClassA
      */
     public $shared;
 
+    public $nonShared;
+
     /**
      * ClassA constructor.
      *
      * @param Shared $shared
      */
-    public function __construct(Shared $shared)
+    public function __construct(Shared $shared, NonShared $nonShared)
     {
         $this->shared = $shared;
+        $this->nonShared = $nonShared;
     }
 
     /**
@@ -29,5 +33,10 @@ class ClassA
     public function getProductNameFromShared()
     {
         return $this->shared->getProductName();
+    }
+
+    public function getProductNameFromNonShared()
+    {
+        return $this->nonShared->getProductName();
     }
 }
