@@ -1,6 +1,6 @@
 {
     "name": "durai/module-test",
-    "description": "N/A",
+    "description": "Custom module inside vendor/{{vendor_name}}.",
     "type": "magento2-module",
     "version": "0.0.1",
     "require": {

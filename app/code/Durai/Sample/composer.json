@@ -1,6 +1,6 @@
 {
     "name": "durai/module-sample",
-    "description": "N/A",
+    "description": "Custom module inside app/code.",
     "type": "magento2-module",
     "version": "1.0.0",
     "autoload": {
