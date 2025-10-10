@@ -1,4 +1,5 @@
 <?xml version="1.0"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
     <type name="Durai\Sample\Example\NonShared" shared="false" />
+    <preference for="Durai\Sample\Service\SampleInterface" type="Durai\Sample\Service\Sample" />
 </config>
