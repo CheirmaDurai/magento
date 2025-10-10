@@ -3,6 +3,12 @@
     <type name="Durai\Sample\Example\NonShared" shared="false" />
     <type name="Durai\Sample\Example\ClassA">
         <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="key1" xsi:type="string">value1</item>
+                <item name="key2" xsi:type="string">value2</item>
+            </argument>
+        </arguments>
+        <arguments>
             <argument name="name" xsi:type="string">Overwrite via di.xml</argument>
         </arguments>
     </type>
