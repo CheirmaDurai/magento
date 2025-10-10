@@ -2,4 +2,5 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
     <type name="Durai\Sample\Example\NonShared" shared="false" />
     <preference for="Durai\Sample\Service\SampleInterface" type="Durai\Sample\Service\Sample" />
+    <preference for="Magento\Catalog\Model\Product" type="Durai\Sample\Model\Catalog\Product" />
 </config>
