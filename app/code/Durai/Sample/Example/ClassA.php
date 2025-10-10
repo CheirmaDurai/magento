@@ -14,15 +14,18 @@ class ClassA
 
     public $nonShared;
 
+    public $name;
+
     /**
      * ClassA constructor.
      *
      * @param Shared $shared
      */
-    public function __construct(Shared $shared, NonShared $nonShared)
+    public function __construct(Shared $shared, NonShared $nonShared, string $name = 'dummy')
     {
         $this->shared = $shared;
         $this->nonShared = $nonShared;
+        $this->name = $name;
     }
 
     /**
