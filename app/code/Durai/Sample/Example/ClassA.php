@@ -16,18 +16,21 @@ class ClassA
 
     public $name;
     public $data;
+    public $initArgument;
+    public const INIT_ARGUMENT_NAME = 'PWD';
 
     /**
      * ClassA constructor.
      *
      * @param Shared $shared
      */
-    public function __construct(Shared $shared, NonShared $nonShared, string $name = 'dummy', array $data = [])
+    public function __construct(Shared $shared, NonShared $nonShared, string $name = 'dummy', array $data = [], $initArgument = 'N/A')
     {
         $this->shared = $shared;
         $this->nonShared = $nonShared;
         $this->name = $name;
         $this->data = $data;
+        $this->initArgument = $initArgument;
     }
 
     /**
@@ -43,5 +46,10 @@ class ClassA
     public function getProductNameFromNonShared()
     {
         return $this->nonShared->getProductName();
+    }
+
+    public function getInitArgument()
+    {
+        return $this->initArgument;
     }
 }

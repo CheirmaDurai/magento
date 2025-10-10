@@ -11,6 +11,9 @@
         <arguments>
             <argument name="name" xsi:type="string">Overwrite via di.xml</argument>
         </arguments>
+        <arguments>
+            <argument name="initArgument" xsi:type="init_parameter">Durai\Sample\Example\ClassA::INIT_ARGUMENT_NAME</argument>
+        </arguments>
     </type>
     <preference for="Durai\Sample\Service\SampleInterface" type="Durai\Sample\Service\Sample" />
     <preference for="Magento\Catalog\Model\Product" type="Durai\Sample\Model\Catalog\Product" />
