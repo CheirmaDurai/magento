@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+    <table name="qb_duraiblog" resource="default" engine="innodb" comment="Durai Blog Table">
+        <column xsi:type="bigint" name="id" unsigned="true" nullable="false" identity="true" comment="Blog ID"/>
+        <column xsi:type="varchar" name="title" nullable="false" length="255" comment="Blog Title"/>
+        <column xsi:type="text" name="content" nullable="false" comment="Blog Content"/>
+        <column xsi:type="varchar" name="author" nullable="false" length="150" comment="Author name"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" on_update="false" comment="Creation Time"/>
+        <column xsi:type="timestamp" name="updated_at" nullable="true" on_update="true" comment="Updation Time"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+    </table>
+</schema>
