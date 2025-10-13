@@ -15,6 +15,10 @@
             <argument name="initArgument" xsi:type="init_parameter">Durai\Sample\Example\ClassA::INIT_ARGUMENT_NAME</argument>
         </arguments>
     </type>
+    <type name="Magento\Catalog\Api\ProductRepositoryInterface">
+        <plugin name="durai_sampleplugin" type="Durai\Sample\Plugin\ProductRepoSamplePlugin" sortOrder="10" disabled="false" />
+    </type>
     <preference for="Durai\Sample\Service\SampleInterface" type="Durai\Sample\Service\Sample" />
-    <preference for="Magento\Catalog\Model\Product" type="Durai\Sample\Model\Catalog\Product" />
+    <!-- <preference for="Magento\Catalog\Model\Product" type="Durai\Sample\Model\Catalog\Product" /> -->
+
 </config>
