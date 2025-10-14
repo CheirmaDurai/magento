@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Qb_DuraiBlog::blog"
+            title="QB Durai Blog"
+            module="Qb_DuraiBlog"
+            sortOrder="10"
+            parent="Magento_Backend::content"
+            resource="Qb_DuraiBlog::blog"/>
+        <add id="Qb_DuraiBlog::blog_list"
+            title="Blogs"
+            module="Qb_DuraiBlog"
+            sortOrder="10"
+            parent="Qb_DuraiBlog::blog"
+            action="qb-durai/blog"
+            resource="Qb_DuraiBlog::blog"/>
+    </menu>
+</config>

@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">qb_duraiblog_blog_listing.qb_duraiblog_blog_listing_data_source</item>
+        </item>
+        <item name="spinner" xsi:type="string">qb_duraiblog_blog_columns</item>
+        <item name="buttons" xsi:type="array">
+            <item name="add" xsi:type="array">
+                <item name="name" xsi:type="string">add</item>
+                <item name="label" xsi:type="string">Add new Blog</item>
+                <item name="class" xsi:type="string">primary</item>
+                <item name="url" xsi:type="string">qb-durai/blog/add</item>
+            </item>
+        </item>
+    </argument>
+    <dataSource name="qb_duraiblog_blog_listing_data_source">
+        <argument name="dataProvider" xsi:type="configurableObject">
+            <argument name="class" xsi:type="string">Qb\DuraiBlog\Ui\DataProvider\BlogDataProvider</argument>
+            <argument name="name" xsi:type="string">qb_duraiblog_blog_listing_data_source</argument>
+        </argument>
+    </dataSource>
+    <columns name="qb_duraiblog_blog_columns">
+        <column name="id">
+            <settings>
+                <label translate="true">ID</label>
+            </settings>
+        </column>
+        <column name="title">
+            <settings>
+                <label translate="true">Title</label>
+            </settings>
+        </column>
+        <column name="author">
+            <settings>
+                <label translate="true">Author</label>
+            </settings>
+        </column>
+        <!--column name="created_at" class="Magento\Ui\Component\Listing\Columns\Date" component="Magento_Ui/js/grid/columns/date"-->
+        <column name="created_at">
+            <settings>
+                <!--dataType>date</dataType-->
+                <label translate="true">Created Date</label>
+            </settings>
+        </column>
+    </columns>
+</listing>
