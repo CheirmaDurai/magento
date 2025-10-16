@@ -56,8 +56,8 @@ class Actions extends Column
     {
         if (isset($dataSource['data']['items'])) {
             foreach ($dataSource['data']['items'] as & $item) {
-                $name = $this->getData('name');
-                if (isset($item['id'])) {
+                if (!empty($item['id'])) {
+                    $name = $this->getData('name');
                     $item[$name]['edit'] = [
                         'href' => $this->_urlBuilder->getUrl(
                                 self::URL_PATH_EDIT, [
@@ -74,8 +74,8 @@ class Actions extends Column
                         ),
                         'label' => __('Delete'),
                         'confirm' => [
-                            'title' => __('Delete "${ $.$data.title }"'),
-                            'message' => __('Are you sure you wan\'t to delete a "${ $.$data.title }" record?')
+                            'title' => __("Delete " . $item['title']),
+                            'message' => __('Are you sure you wan\'t to delete a ' . $item['title'] . ' record?')
                         ]
                     ];
                     $item[$name]['preview'] = [

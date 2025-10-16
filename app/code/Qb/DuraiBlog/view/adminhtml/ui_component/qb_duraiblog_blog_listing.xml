@@ -122,7 +122,6 @@
                     <item name="indexField" xsi:type="string">id</item>
                 </item>
             </argument>
-            <argument name="viewUrl" xsi:type="string">qb-durai/blog/view</argument>
         </actionsColumn>
     </columns>
 </listing>
