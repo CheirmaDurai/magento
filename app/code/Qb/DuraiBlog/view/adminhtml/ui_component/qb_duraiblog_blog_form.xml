@@ -8,6 +8,15 @@
         <item name="template" xsi:type="string">templates/form/collapsible</item>
         <item name="spinner" xsi:type="string">qb_duraiblog_blog_form</item>
     </argument>
+    <settings>
+        <buttons>
+            <button name="save_and_continue" class="Qb\DuraiBlog\Block\Adminhtml\Add\SaveAndContinueButton"/>
+            <button name="save" class="Qb\DuraiBlog\Block\Adminhtml\Add\SaveButton"/>
+            <!--button name="delete" class="Magento\Customer\Block\Adminhtml\Edit\DeleteButton"/-->
+            <button name="back" class="Qb\DuraiBlog\Block\Adminhtml\Add\BackButton"/>
+        </buttons>
+    </settings>
+
     <dataSource name="qb_duraiblog_blog_form_data_source">
         <argument name="dataProvider" xsi:type="configurableObject">
             <argument name="class" xsi:type="string">Qb\DuraiBlog\Ui\DataProvider\BlogAddFormDataProvider</argument>

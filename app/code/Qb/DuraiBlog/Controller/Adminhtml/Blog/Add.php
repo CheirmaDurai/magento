@@ -9,6 +9,7 @@ use Magento\Framework\View\Result\PageFactory;
 class Add extends Action implements HttpGetActionInterface
 {
     const MENU_ID = "Qb_DuraiBlog::blog_list";
+    protected $_publicActions = ['add']; # To allow access without ACL check
 
     /**
      * @var PageFactory
