@@ -1,0 +1,43 @@
+<?php
+namespace Qb\DuraiBlog\Controller\Adminhtml\Blog;
+
+use Magento\Backend\App\Action;
+use Magento\Framework\App\Action\HttpPostActionInterface;
+use Magento\Backend\App\Action\Context;
+use Qb\DuraiBlog\Model\BlogFactory;
+
+class Save extends Action implements HttpPostActionInterface
+{
+    #protected $_publicActions = ['save'];
+    protected $blogFactory;
+
+    /**
+     * Index constructor.
+     *
+     * @param Context $context
+     * @param BlogFactory $blogFactory
+     */
+    public function __construct(
+        Context $context,
+        BlogFactory $blogFactory
+    ) {
+        parent::__construct($context);
+        $this->blogFactory = $blogFactory;
+    }
+
+    public function execute()
+    {
+        $data = $this->getRequest()->getPostValue();
+        if ($data) {
+            try {
+                $model = $this->blogFactory->create();
+                $model->setData($data);
+                $model->save();
+                $this->messageManager->addSuccessMessage(__('Blog data saved successfully.'));
+            } catch (\Exception $e) {
+                $this->messageManager->addErrorMessage(__('Error saving data: %1', $e->getMessage()));
+            }
+        }
+        $this->_redirect('*/*/index'); // Redirect back to the form page or another page
+    }
+}

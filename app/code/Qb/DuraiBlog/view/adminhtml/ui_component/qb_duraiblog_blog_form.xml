@@ -6,7 +6,11 @@
             <item name="deps" xsi:type="string">qb_duraiblog_blog_form.qb_duraiblog_blog_form_data_source</item>
         </item>
         <item name="template" xsi:type="string">templates/form/collapsible</item>
-        <item name="spinner" xsi:type="string">qb_duraiblog_blog_form</item>
+        <item name="spinner" xsi:type="string">blog_information</item>
+        <item name="config" xsi:type="array">
+            <item name="dataScope" xsi:type="string">data</item>
+            <item name="namespace" xsi:type="string">qb_duraiblog_blog_form</item>
+        </item>
     </argument>
     <settings>
         <buttons>
@@ -29,8 +33,11 @@
                 <item name="component" xsi:type="string">Magento_Ui/js/form/provider</item>
             </item>
         </argument>
+        <settings>
+            <submitUrl path="qb-durai/blog/save"/>
+        </settings>
     </dataSource>
-    <fieldset name="blog_details">
+    <fieldset name="blog_information">
         <argument name="data" xsi:type="array">
             <item name="config" xsi:type="array">
                 <item name="collapsible" xsi:type="boolean">false</item>

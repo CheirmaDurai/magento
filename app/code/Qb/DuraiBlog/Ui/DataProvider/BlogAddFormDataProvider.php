@@ -26,13 +26,4 @@ class BlogAddFormDataProvider extends AbstractDataProvider
         parent::__construct($name, $primaryFieldName, $requestFieldName, $meta, $data);
     }
 
-    /**
-     * Get data
-     *
-     * @return array
-     */
-    public function getData()
-    {
-        return [];
-    }
 }
