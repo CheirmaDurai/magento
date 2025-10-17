@@ -1,12 +1,12 @@
 <?php
-namespace Qb\DuraiBlog\Block\Adminhtml\Add;
+namespace Qb\DuraiBlog\Block\Adminhtml\Button;
 
 use Magento\Framework\View\Element\UiComponent\Control\ButtonProviderInterface;
 
 /**
  * Class BackButton
  */
-class BackButton extends GenericButton implements ButtonProviderInterface
+class Back extends Generic implements ButtonProviderInterface
 {
     /**
      * @return array

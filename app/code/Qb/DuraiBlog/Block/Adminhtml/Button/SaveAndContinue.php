@@ -1,9 +1,9 @@
 <?php
-namespace Qb\DuraiBlog\Block\Adminhtml\Add;
+namespace Qb\DuraiBlog\Block\Adminhtml\Button;
 
 use Magento\Framework\View\Element\UiComponent\Control\ButtonProviderInterface;
 
-class SaveAndContinueButton extends GenericButton implements ButtonProviderInterface
+class SaveAndContinue extends Generic implements ButtonProviderInterface
 {
     /**
      * @return array

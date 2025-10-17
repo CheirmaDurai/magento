@@ -1,10 +1,10 @@
 <?php
-namespace Qb\DuraiBlog\Block\Adminhtml\Add;
+namespace Qb\DuraiBlog\Block\Adminhtml\Button;
 
 use Magento\Backend\Block\Widget\Context;
 use Magento\Framework\View\Element\UiComponent\Control\ButtonProviderInterface;
 
-class DeleteButton extends GenericButton implements ButtonProviderInterface
+class Delete extends Generic implements ButtonProviderInterface
 {
     protected $context;
 

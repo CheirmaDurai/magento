@@ -75,7 +75,7 @@ class Actions extends Column
                         'label' => __('Delete'),
                         'confirm' => [
                             'title' => __("Delete " . $item['title']),
-                            'message' => __('Are you sure you wan\'t to delete a ' . $item['title'] . ' record?')
+                            'message' => __('Are you sure you wan\'t to delete the ' . $item['title'] . ' record?')
                         ]
                     ];
                     $item[$name]['preview'] = [

@@ -1,10 +1,10 @@
 <?php
-namespace Qb\DuraiBlog\Block\Adminhtml\Add;
+namespace Qb\DuraiBlog\Block\Adminhtml\Button;
 
 use Magento\Backend\Block\Widget\Context;
 use Magento\Cms\Api\PageRepositoryInterface;
 
-class GenericButton
+class Generic
 {
     protected $context;
     protected $pageRepository;

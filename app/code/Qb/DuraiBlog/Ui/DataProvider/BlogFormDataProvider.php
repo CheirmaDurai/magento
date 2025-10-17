@@ -4,7 +4,7 @@ namespace Qb\DuraiBlog\Ui\DataProvider;
 use Magento\Ui\DataProvider\AbstractDataProvider;
 use Qb\DuraiBlog\Model\ResourceModel\Blog\CollectionFactory;
 
-class BlogAddFormDataProvider extends AbstractDataProvider
+class BlogFormDataProvider extends AbstractDataProvider
 {
     protected $loadedData;
 
