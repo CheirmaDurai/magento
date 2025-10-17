@@ -78,14 +78,6 @@ class Actions extends Column
                             'message' => __('Are you sure you wan\'t to delete the ' . $item['title'] . ' record?')
                         ]
                     ];
-                    $item[$name]['preview'] = [
-                        'href' => $this->_urlBuilder->getUrl(
-                                self::URL_PATH_VIEW, [
-                                    'id' => $item['id']
-                                ]
-                        ),
-                        'label' => __('View')
-                    ];
                 }
             }
         }

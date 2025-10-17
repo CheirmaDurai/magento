@@ -38,6 +38,11 @@ class Save extends Action implements HttpPostActionInterface
             }
         }
 
-        $this->_redirect('*/*/index'); // Redirect back to the blog listing page
+        $backParam = $this->getRequest()->getParam('back');
+        if ($backParam && strtolower($backParam) == 'edit') {
+            return $this->_redirect('*/*/edit', ['id' => $model->getId()]); // Redirect to the blog edit page
+        } else {
+            return $this->_redirect('*/*/index'); // Redirect back to the blog listing page
+        }
     }
 }

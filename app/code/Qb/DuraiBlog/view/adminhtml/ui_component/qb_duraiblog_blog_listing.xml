@@ -11,7 +11,7 @@
                 <item name="name" xsi:type="string">add</item>
                 <item name="label" xsi:type="string">Add new Blog</item>
                 <item name="class" xsi:type="string">primary</item>
-                <item name="url" xsi:type="string">qb-durai/blog/add</item>
+                <item name="url" xsi:type="string">qb-durai/blog/edit</item>
             </item>
         </item>
     </argument>

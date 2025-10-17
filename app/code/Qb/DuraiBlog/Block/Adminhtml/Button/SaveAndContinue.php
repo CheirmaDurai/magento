@@ -20,7 +20,9 @@ class SaveAndContinue extends Generic implements ButtonProviderInterface
             'class' => 'save',
             'data_attribute' => [
                 'mage-init' => [
-                    'button' => ['event' => 'saveAndContinueEdit']
+                    'button' => [
+                        'event' => 'saveAndContinueEdit'
+                    ]
                 ],
             ],
             'sort_order' => 20,
