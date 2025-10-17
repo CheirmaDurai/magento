@@ -9,6 +9,7 @@ use Magento\Framework\View\Result\PageFactory;
 class Index extends Action implements HttpGetActionInterface
 {
     const MENU_ID = "Qb_DuraiBlog::blog_list";
+    #const ADMIN_RESOURCE = 'Qb_DuraiBlog::blogs';
     /**
      * @var PageFactory
      */

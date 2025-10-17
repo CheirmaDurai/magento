@@ -4,7 +4,12 @@
     <acl>
         <resources>
             <resource id="Magento_Backend::admin">
-                <resource id="Qb_DuraiBlog::blog" title="QB Durai Blog" sortOrder="10"/>
+                <resource id="Qb_DuraiBlog::blog" title="QB Durai Blog" sortOrder="10">
+                    <resource id="Qb_DuraiBlog::blogs" title="Listing" sortOrder="10"/>
+                    <resource id="Qb_DuraiBlog::edit" title="Blog Add and Edit" sortOrder="10"/>
+                    <resource id="Qb_DuraiBlog::delete" title="Blog Delete" sortOrder="10"/>
+                    <resource id="Qb_DuraiBlog::mass_delete" title="Mass Delete" sortOrder="10"/>
+                </resource>
             </resource>
         </resources>
     </acl>

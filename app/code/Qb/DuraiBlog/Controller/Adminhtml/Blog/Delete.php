@@ -8,7 +8,7 @@ use Qb\DuraiBlog\Model\BlogFactory;
 
 class Delete extends Action implements HttpGetActionInterface
 {
-    protected $_publicActions = ['delete']; # To allow access without ACL check
+    protected $_publicActions = ['delete']; # @todo: To be removed. Temporarily added to skip ACL check
     protected $blogFactory;
 
     public function __construct(

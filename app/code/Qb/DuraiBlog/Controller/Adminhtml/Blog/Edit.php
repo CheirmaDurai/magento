@@ -10,7 +10,8 @@ use Qb\DuraiBlog\Model\BlogFactory;
 class Edit extends Action implements HttpGetActionInterface
 {
     const MENU_ID = "Qb_DuraiBlog::blog_list";
-    protected $_publicActions = ['edit']; # To allow access without ACL check
+    protected $_publicActions = ['edit']; # @todo: To be removed. Temporarily added to skip ACL check
+    #const ADMIN_RESOURCE = 'Qb_DuraiBlog::edit';
 
     /**
      * @var PageFactory
@@ -55,5 +56,10 @@ class Edit extends Action implements HttpGetActionInterface
         );
 
         return $resultPage;
+    }
+
+    protected function _isAllowed()
+    {
+        return $this->_authorization->isAllowed(static::ADMIN_RESOURCE);
     }
 }
