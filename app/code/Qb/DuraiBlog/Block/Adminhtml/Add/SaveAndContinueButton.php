@@ -10,6 +10,11 @@ class SaveAndContinueButton extends GenericButton implements ButtonProviderInter
      */
     public function getButtonData()
     {
+        $id = $this->context->getRequest()->getParam('id');
+        if ($id) {
+            return [];
+        }
+
         $data = [
             'label' => __('Save and Continue Edit'),
             'class' => 'save',

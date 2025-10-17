@@ -8,7 +8,6 @@ use Qb\DuraiBlog\Model\BlogFactory;
 
 class Save extends Action implements HttpPostActionInterface
 {
-    #protected $_publicActions = ['save'];
     protected $blogFactory;
 
     /**
@@ -38,6 +37,7 @@ class Save extends Action implements HttpPostActionInterface
                 $this->messageManager->addErrorMessage(__('Error saving data: %1', $e->getMessage()));
             }
         }
-        $this->_redirect('*/*/index'); // Redirect back to the form page or another page
+
+        $this->_redirect('*/*/index'); // Redirect back to the blog listing page
     }
 }

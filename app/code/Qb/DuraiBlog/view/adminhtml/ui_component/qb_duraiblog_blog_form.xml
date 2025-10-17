@@ -16,7 +16,7 @@
         <buttons>
             <button name="save_and_continue" class="Qb\DuraiBlog\Block\Adminhtml\Add\SaveAndContinueButton"/>
             <button name="save" class="Qb\DuraiBlog\Block\Adminhtml\Add\SaveButton"/>
-            <!--button name="delete" class="Magento\Customer\Block\Adminhtml\Edit\DeleteButton"/-->
+            <button name="delete" class="Qb\DuraiBlog\Block\Adminhtml\Add\DeleteButton"/>
             <button name="back" class="Qb\DuraiBlog\Block\Adminhtml\Add\BackButton"/>
         </buttons>
     </settings>

@@ -10,8 +10,10 @@ class SaveButton extends GenericButton implements ButtonProviderInterface
      */
     public function getButtonData()
     {
+        $id = $this->context->getRequest()->getParam('id');
+
         $data = [
-            'label' => __('Save Blog'),
+            'label' => $id ? __('Update Blog') : __('Save Blog'),
             'class' => 'save primary',
             'data_attribute' => [
                 'mage-init' => [
