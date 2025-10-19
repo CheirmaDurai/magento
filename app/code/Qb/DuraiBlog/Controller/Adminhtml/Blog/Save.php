@@ -8,6 +8,8 @@ use Qb\DuraiBlog\Model\BlogFactory;
 
 class Save extends Action implements HttpPostActionInterface
 {
+    const ADMIN_RESOURCE = 'Qb_DuraiBlog::edit';
+
     protected $blogFactory;
 
     /**

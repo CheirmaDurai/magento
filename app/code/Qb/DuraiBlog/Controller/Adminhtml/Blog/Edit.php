@@ -9,9 +9,8 @@ use Qb\DuraiBlog\Model\BlogFactory;
 
 class Edit extends Action implements HttpGetActionInterface
 {
-    const MENU_ID = "Qb_DuraiBlog::blog_list";
-    protected $_publicActions = ['edit']; # @todo: To be removed. Temporarily added to skip ACL check
-    #const ADMIN_RESOURCE = 'Qb_DuraiBlog::edit';
+    #protected $_publicActions = ['edit']; # @todo: To be removed. Temporarily added to skip CSRF token check
+    const ADMIN_RESOURCE = 'Qb_DuraiBlog::edit';
 
     /**
      * @var PageFactory
@@ -50,16 +49,10 @@ class Edit extends Action implements HttpGetActionInterface
         }
 
         $resultPage = $this->resultPageFactory->create();
-        $resultPage->setActiveMenu(static::MENU_ID);
         $resultPage->getConfig()->getTitle()->prepend(
             $id ? __('Edit Blog') : __('New Blog')
         );
 
         return $resultPage;
-    }
-
-    protected function _isAllowed()
-    {
-        return $this->_authorization->isAllowed(static::ADMIN_RESOURCE);
     }
 }

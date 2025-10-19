@@ -3,12 +3,13 @@ namespace Qb\DuraiBlog\Controller\Adminhtml\Blog;
 
 use Magento\Backend\App\Action;
 use Magento\Backend\App\Action\Context;
-use Magento\Framework\Controller\ResultFactory;
 use Magento\Ui\Component\MassAction\Filter;
 use Qb\DuraiBlog\Model\ResourceModel\Blog\CollectionFactory;
 
 class MassDelete extends Action
 {
+    const ADMIN_RESOURCE = 'Qb_DuraiBlog::mass_delete';
+
     /**
      * @var Filter
      */
@@ -49,9 +50,4 @@ class MassDelete extends Action
 
         return $this->_redirect('*/*/index');
     }
-
-    /*protected function _isAllowed()
-    {
-        return $this->_authorization->isAllowed('Qb_DuraiBlog::blog');
-    }*/
 }

@@ -5,10 +5,12 @@
         <resources>
             <resource id="Magento_Backend::admin">
                 <resource id="Qb_DuraiBlog::blog" title="QB Durai Blog" sortOrder="10">
-                    <resource id="Qb_DuraiBlog::blogs" title="Listing" sortOrder="10"/>
-                    <resource id="Qb_DuraiBlog::edit" title="Blog Add and Edit" sortOrder="10"/>
-                    <resource id="Qb_DuraiBlog::delete" title="Blog Delete" sortOrder="10"/>
-                    <resource id="Qb_DuraiBlog::mass_delete" title="Mass Delete" sortOrder="10"/>
+                    <resource id="Qb_DuraiBlog::manage" title="Manage Blogs" sortOrder="11">
+                        <resource id="Qb_DuraiBlog::view" title="View" sortOrder="12"/>
+                        <resource id="Qb_DuraiBlog::edit" title="Add / Edit" sortOrder="20"/>
+                        <resource id="Qb_DuraiBlog::delete" title="Delete" sortOrder="25"/>
+                        <resource id="Qb_DuraiBlog::mass_delete" title="Mass Delete" sortOrder="30"/>
+                    </resource>
                 </resource>
             </resource>
         </resources>

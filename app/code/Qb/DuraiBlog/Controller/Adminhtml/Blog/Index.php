@@ -8,8 +8,8 @@ use Magento\Framework\View\Result\PageFactory;
 
 class Index extends Action implements HttpGetActionInterface
 {
-    const MENU_ID = "Qb_DuraiBlog::blog_list";
-    #const ADMIN_RESOURCE = 'Qb_DuraiBlog::blogs';
+    const ADMIN_RESOURCE = 'Qb_DuraiBlog::view';
+
     /**
      * @var PageFactory
      */
@@ -33,7 +33,6 @@ class Index extends Action implements HttpGetActionInterface
     public function execute()
     {
         $resultPage = $this->resultPageFactory->create();
-        $resultPage->setActiveMenu(static::MENU_ID);
         $resultPage->getConfig()->getTitle()->prepend(__('Blog'));
         return $resultPage;
     }
