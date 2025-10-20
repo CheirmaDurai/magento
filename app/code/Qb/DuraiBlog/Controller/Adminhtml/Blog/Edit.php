@@ -9,7 +9,7 @@ use Qb\DuraiBlog\Model\BlogFactory;
 
 class Edit extends Action implements HttpGetActionInterface
 {
-    #protected $_publicActions = ['edit']; # @todo: To be removed. Temporarily added to skip CSRF token check
+    protected $_publicActions = ['edit']; # @todo: To be removed. Temporarily added to skip CSRF token check
     const ADMIN_RESOURCE = 'Qb_DuraiBlog::edit';
 
     /**

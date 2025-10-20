@@ -3,7 +3,7 @@
         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
     <menu>
         <add id="Qb_DuraiBlog::qb_module"
-            title="QB Durai Blog"
+            title="QB Durai"
             module="Qb_DuraiBlog"
             sortOrder="10"
             parent="Magento_Backend::content"
