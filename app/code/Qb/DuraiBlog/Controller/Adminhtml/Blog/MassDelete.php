@@ -3,10 +3,11 @@ namespace Qb\DuraiBlog\Controller\Adminhtml\Blog;
 
 use Magento\Backend\App\Action;
 use Magento\Backend\App\Action\Context;
+use Magento\Framework\App\Action\HttpPostActionInterface;
 use Magento\Ui\Component\MassAction\Filter;
 use Qb\DuraiBlog\Model\ResourceModel\Blog\CollectionFactory;
 
-class MassDelete extends Action
+class MassDelete extends Action implements HttpPostActionInterface
 {
     const ADMIN_RESOURCE = 'Qb_DuraiBlog::mass_delete';
 

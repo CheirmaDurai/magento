@@ -1,17 +1,17 @@
 <?php
 namespace Qb\DuraiBlog\Ui\Component\Blog\Listing\Column;
 
+use Magento\Framework\UrlInterface;
 use Magento\Framework\View\Element\UiComponentFactory;
 use Magento\Framework\View\Element\UiComponent\ContextInterface;
-use Magento\Framework\UrlInterface;
 use Magento\Ui\Component\Listing\Columns\Column;
 
 class Actions extends Column
 {
     /** Url path */
-    const URL_PATH_EDIT = 'qb-durai/blog/edit';
-    const URL_PATH_DELETE = 'qb-durai/blog/delete';
-    const URL_PATH_VIEW = 'qb-durai/blog/view';
+    const URL_PATH_EDIT = 'qb_durai/blog/edit';
+    const URL_PATH_DELETE = 'qb_durai/blog/delete';
+    const URL_PATH_VIEW = 'qb_durai/blog/view';
 
     /**
      * @var UrlInterface

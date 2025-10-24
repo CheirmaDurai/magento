@@ -7,13 +7,13 @@
             module="Qb_DuraiBlog"
             sortOrder="10"
             parent="Magento_Backend::content"
-            resource="Qb_DuraiBlog::manage"/>
+            resource="Qb_Durai::index"/>
         <add id="Qb_DuraiBlog::blogs"
             title="Blogs"
             module="Qb_DuraiBlog"
             sortOrder="10"
             parent="Qb_DuraiBlog::qb_module"
-            action="qb-durai/blog/index"
-            resource="Qb_DuraiBlog::view"/>
+            action="qb_durai/blog/index"
+            resource="Qb_DuraiBlog::manage"/>
     </menu>
 </config>

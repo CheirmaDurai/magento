@@ -9,14 +9,12 @@ use Qb\DuraiBlog\Model\BlogFactory;
 
 class Edit extends Action implements HttpGetActionInterface
 {
-    protected $_publicActions = ['edit']; # @todo: To be removed. Temporarily added to skip CSRF token check
     const ADMIN_RESOURCE = 'Qb_DuraiBlog::edit';
 
     /**
      * @var PageFactory
      */
     protected $resultPageFactory;
-
     protected $blogFactory;
 
     /**
@@ -44,7 +42,7 @@ class Edit extends Action implements HttpGetActionInterface
             $model->load($id);
             if (!$model->getId()) {
                 $this->messageManager->addErrorMessage(__('This blog no longer exists.'));
-                return $this->_redirect('*/*/index');
+                return $this->_redirect('/index');
             }
         }
 

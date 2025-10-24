@@ -2,7 +2,6 @@
 namespace Qb\DuraiBlog\Block\Adminhtml\Button;
 
 use Magento\Backend\Block\Widget\Context;
-use Magento\Cms\Api\PageRepositoryInterface;
 
 class Generic
 {
@@ -10,11 +9,9 @@ class Generic
     protected $pageRepository;
 
     public function __construct(
-        Context $context,
-        PageRepositoryInterface $pageRepository
+        Context $context
     ) {
         $this->context = $context;
-        $this->pageRepository = $pageRepository;
     }
 
     public function getUrl($route = '', $params = [])

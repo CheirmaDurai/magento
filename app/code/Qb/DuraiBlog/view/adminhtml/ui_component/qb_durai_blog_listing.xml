@@ -2,23 +2,23 @@
 <listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
     <argument name="data" xsi:type="array">
         <item name="js_config" xsi:type="array">
-            <item name="provider" xsi:type="string">qb_duraiblog_blog_listing.qb_duraiblog_blog_listing_data_source</item>
-            <item name="deps" xsi:type="string">qb_duraiblog_blog_listing.qb_duraiblog_blog_listing_data_source</item>
+            <item name="provider" xsi:type="string">qb_durai_blog_listing.qb_durai_blog_listing_data_source</item>
+            <item name="deps" xsi:type="string">qb_durai_blog_listing.qb_durai_blog_listing_data_source</item>
         </item>
-        <item name="spinner" xsi:type="string">qb_duraiblog_blog_columns</item>
+        <item name="spinner" xsi:type="string">qb_durai_blog_columns</item>
         <item name="buttons" xsi:type="array">
             <item name="add" xsi:type="array">
                 <item name="name" xsi:type="string">add</item>
                 <item name="label" xsi:type="string">Add new Blog</item>
                 <item name="class" xsi:type="string">primary</item>
-                <item name="url" xsi:type="string">qb-durai/blog/edit</item>
+                <item name="url" xsi:type="string">qb_durai/blog/edit</item>
             </item>
         </item>
     </argument>
-    <dataSource name="qb_duraiblog_blog_listing_data_source">
+    <dataSource name="qb_durai_blog_listing_data_source">
         <argument name="dataProvider" xsi:type="configurableObject">
             <argument name="class" xsi:type="string">Qb\DuraiBlog\Ui\DataProvider\BlogDataProvider</argument>
-            <argument name="name" xsi:type="string">qb_duraiblog_blog_listing_data_source</argument>
+            <argument name="name" xsi:type="string">qb_durai_blog_listing_data_source</argument>
             <argument name="primaryFieldName" xsi:type="string">id</argument>
             <argument name="requestFieldName" xsi:type="string">id</argument>
             <argument name="data" xsi:type="array">
@@ -42,7 +42,7 @@
         <massaction name="listing_massaction">
             <argument name="data" xsi:type="array">
                 <item name="data" xsi:type="array">
-                    <item name="selectProvider" xsi:type="string">qb_duraiblog_blog_listing.qb_duraiblog_blog_listing.qb_duraiblog_blog_columns.ids</item>
+                    <item name="selectProvider" xsi:type="string">qb_durai_blog_listing.qb_durai_blog_listing.qb_durai_blog_columns.ids</item>
                     <item name="displayArea" xsi:type="string">bottom</item>
                     <item name="component" xsi:type="string">Magento_Ui/js/grid/tree-massactions</item>
                     <item name="indexField" xsi:type="string">id</item>
@@ -53,7 +53,7 @@
                     <item name="config" xsi:type="array">
                         <item name="type" xsi:type="string">delete</item>
                         <item name="label" xsi:type="string" translate="true">Delete</item>
-                        <item name="url" xsi:type="url" path="qb-durai/blog/massDelete" />
+                        <item name="url" xsi:type="url" path="qb_durai/blog/massDelete" />
                         <item name="confirm" xsi:type="array">
                             <item name="title" xsi:type="string" translate="true">Delete Blogs</item>
                             <item name="message" xsi:type="string" translate="true">Are you sure you want to delete selected blogs?</item>
@@ -78,7 +78,7 @@
         </filters>
         <paging name="listing_paging" />
     </listingToolbar>
-    <columns name="qb_duraiblog_blog_columns">
+    <columns name="qb_durai_blog_columns">
         <selectionsColumn name="ids">
             <argument name="data" xsi:type="array">
                 <item name="config" xsi:type="array">
@@ -90,7 +90,6 @@
             <settings>
                 <filter>textRange</filter>
                 <label translate="true">ID</label>
-                <resizeDefaultWidth>25</resizeDefaultWidth>
             </settings>
         </column>
         <column name="title">
@@ -111,7 +110,7 @@
             <argument name="data" xsi:type="array">
                 <item name="config" xsi:type="array">
                     <item name="resizeEnabled" xsi:type="boolean">false</item>
-                    <item name="resizeDefaultWidth" xsi:type="string">107</item>
+                    <item name="resizeDefaultWidth" xsi:type="string">125</item>
                     <item name="indexField" xsi:type="string">id</item>
                 </item>
             </argument>

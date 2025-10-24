@@ -8,7 +8,6 @@ use Qb\DuraiBlog\Model\BlogFactory;
 
 class Delete extends Action implements HttpGetActionInterface
 {
-    protected $_publicActions = ['delete']; # @todo: To be removed. Temporarily added to skip CSRF token check
     const ADMIN_RESOURCE = 'Qb_DuraiBlog::delete';
     protected $blogFactory;
 

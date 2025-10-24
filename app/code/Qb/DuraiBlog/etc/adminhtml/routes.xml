@@ -2,7 +2,7 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/routes.xsd">
     <router id="admin">
-        <route id="qb_duraiblog" frontName="qb-durai">
+        <route id="qb_durai" frontName="qb_durai">
             <module name="Qb_DuraiBlog" />
         </route>
     </router>
