@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<payment_methods xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Payment:etc/payment_methods.xsd">
+
+    <method name="qb_checkoutpaymentgateway" type="Qb\CheckoutPaymentGateway\Model\PaymentMethod">
+        <renderer>Qb_CheckoutPaymentGateway/js/view/payment/method-renderer/checkoutpayment-method</renderer>
+    </method>
+
+</payment_methods>
