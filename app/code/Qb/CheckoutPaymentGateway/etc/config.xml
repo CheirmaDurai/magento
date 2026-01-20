@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/config.xsd">
+    <default>
+        <payment>
+            <qb_checkoutpaymentgateway>
+                <active>1</active>
+                <model>Qb\CheckoutPaymentGateway\Model\PaymentMethod</model>
+                <title>Custom Payment</title>
+                <order_status>pending</order_status>
+                <allowspecific>0</allowspecific>
+                <group>offline</group>
+            </qb_checkoutpaymentgateway>
+        </payment>
+    </default>
+</config>

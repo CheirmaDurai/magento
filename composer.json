@@ -18,6 +18,7 @@
     },
     "version": "2.4.8-p2",
     "require": {
+        "checkoutcom/magento2": "^6.5",
         "durai/module-test": "^0.0.1",
         "magento/composer-dependency-version-audit-plugin": "~0.1",
         "magento/composer-root-update-plugin": "^2.0.4",
