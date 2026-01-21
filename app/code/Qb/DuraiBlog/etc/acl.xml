@@ -7,9 +7,9 @@
                 <resource id="Qb_Durai::index" title="QB Durai" sortOrder="10">
                     <resource id="Qb_DuraiBlog::manage" title="Manage Blogs" sortOrder="11">
                         <resource id="Qb_DuraiBlog::view" title="View" sortOrder="12"/>
-                        <resource id="Qb_DuraiBlog::edit" title="Add / Edit" sortOrder="20"/>
-                        <resource id="Qb_DuraiBlog::delete" title="Delete" sortOrder="25"/>
-                        <resource id="Qb_DuraiBlog::mass_delete" title="Mass Delete" sortOrder="30"/>
+                        <resource id="Qb_DuraiBlog::edit" title="Add / Edit" sortOrder="13"/>
+                        <resource id="Qb_DuraiBlog::delete" title="Delete" sortOrder="14"/>
+                        <resource id="Qb_DuraiBlog::mass_delete" title="Mass Delete" sortOrder="15"/>
                     </resource>
                 </resource>
             </resource>

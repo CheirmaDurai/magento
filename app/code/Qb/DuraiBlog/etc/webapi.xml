@@ -20,7 +20,7 @@
     <route url="/V1/blogs" method="POST">
         <service class="Qb\DuraiBlog\Api\BlogRepositoryInterface" method="save"/>
         <resources>
-            <resource ref="anonymous"/>
+            <resource ref="admin"/>
         </resources>
     </route>
 
@@ -28,7 +28,7 @@
     <route url="/V1/blogs/:id" method="PUT">
         <service class="Qb\DuraiBlog\Api\BlogRepositoryInterface" method="save"/>
         <resources>
-            <resource ref="anonymous"/>
+            <resource ref="admin"/>
         </resources>
     </route>
 
@@ -36,8 +36,7 @@
     <route url="/V1/blogs/:id" method="DELETE">
         <service class="Qb\DuraiBlog\Api\BlogRepositoryInterface" method="deleteById"/>
         <resources>
-            <resource ref="anonymous"/>
-            <!-- <resource ref="admin"/> -->
+            <resource ref="admin"/>
         </resources>
     </route>
 </routes>

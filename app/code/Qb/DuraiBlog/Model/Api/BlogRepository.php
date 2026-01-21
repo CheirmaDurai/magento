@@ -52,6 +52,10 @@ class BlogRepository implements BlogRepositoryInterface
     public function save(BlogInterface $blog)
     {
         try {
+            if ($blog->getId() && $this->getById($blog->getId())) {
+                $blog->setUpdatedAt(date('Y-m-d H:i:s'));
+            }
+
             $this->resource->save($blog);
         } catch (\Exception $e) {
             throw new CouldNotSaveException(__($e->getMessage()));
