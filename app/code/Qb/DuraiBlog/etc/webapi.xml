@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+    <!-- Get Blog List -->
+    <route url="/V1/blogs" method="GET">
+        <service class="Qb\DuraiBlog\Api\BlogRepositoryInterface" method="getList"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+
+    <!-- Get Blog by ID -->
+    <route url="/V1/blogs/:id" method="GET">
+        <service class="Qb\DuraiBlog\Api\BlogRepositoryInterface" method="getById"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+
+    <!-- Create Blog -->
+    <route url="/V1/blogs" method="POST">
+        <service class="Qb\DuraiBlog\Api\BlogRepositoryInterface" method="save"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+
+    <!-- Update Blog -->
+    <route url="/V1/blogs/:id" method="PUT">
+        <service class="Qb\DuraiBlog\Api\BlogRepositoryInterface" method="save"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+
+    <!-- Delete Blog -->
+    <route url="/V1/blogs/:id" method="DELETE">
+        <service class="Qb\DuraiBlog\Api\BlogRepositoryInterface" method="deleteById"/>
+        <resources>
+            <resource ref="anonymous"/>
+            <!-- <resource ref="admin"/> -->
+        </resources>
+    </route>
+</routes>
