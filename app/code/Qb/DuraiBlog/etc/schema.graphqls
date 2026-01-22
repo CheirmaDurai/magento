@@ -8,6 +8,9 @@ type BlogDetailsOutput {
 }
 
 type Query {
+    blogs: [BlogDetailsOutput]
+        @resolver(class: "Qb\\DuraiBlog\\Model\\Resolver\\Blogs")
+
     blogDetails: BlogDetailsOutput
         @resolver(class: "Qb\\DuraiBlog\\Model\\Resolver\\BlogDetails")
 }

@@ -24,6 +24,7 @@ class BlogDetails implements ResolverInterface
      * Constructor
      *
      * @param BlogFactory $blogFactory
+     * @param CollectionFactory $collectionFactory
      */
     public function __construct(
         BlogFactory $blogFactory,
