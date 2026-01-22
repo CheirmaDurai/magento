@@ -1,0 +1,14 @@
+type BlogDetailsOutput {
+    id: Int
+    title: String
+    content: String
+    author: String
+    created_at: String
+    updated_at: String
+}
+
+type Query {
+    blogDetails: BlogDetailsOutput
+        @resolver(class: "Qb\\DuraiBlog\\Model\\Resolver\\BlogDetails")
+}
+
