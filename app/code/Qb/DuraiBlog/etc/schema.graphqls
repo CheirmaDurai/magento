@@ -1,10 +1,9 @@
 type BlogDetail {
-    id: Int @doc(description: Primary key)
+    id: Int
     title: String
     content: String
     author: String
     created_at: String
-    updated_at: String
 }
 
 type BlogSearchResult {
