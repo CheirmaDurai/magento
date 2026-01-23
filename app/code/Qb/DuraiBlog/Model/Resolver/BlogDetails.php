@@ -52,7 +52,10 @@ class BlogDetails implements ResolverInterface
         array $value = null,
         array $args = null
     ) {
-        $blogData = $this->collectionFactory->create()->getFirstItem()->getData();
+        if (empty($args['id'])) {
+            throw new GraphQlAuthorizationException(__('Blog Id should be specified'));
+        }
+        $blogData = $this->collectionFactory->create()->getItemById($args['id'])->getData();
 
         return [
             'id' => $blogData['id'],

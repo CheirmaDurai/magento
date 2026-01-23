@@ -5,7 +5,6 @@ namespace Qb\DuraiBlog\Model\Resolver;
 use Magento\Framework\GraphQl\Query\ResolverInterface;
 use Magento\Framework\GraphQl\Config\Element\Field;
 use Magento\Framework\GraphQl\Schema\Type\ResolveInfo;
-use Magento\Framework\GraphQl\Exception\GraphQlAuthorizationException;
 use Qb\DuraiBlog\Model\BlogFactory;
 use Qb\DuraiBlog\Model\ResourceModel\Blog\CollectionFactory;
 
@@ -35,7 +34,7 @@ class Blogs implements ResolverInterface
     }
 
     /**
-     * Resolve blog details
+     * Resolve blog details with pagination and search
      *
      * @param Field $field
      * @param mixed $context
@@ -43,7 +42,6 @@ class Blogs implements ResolverInterface
      * @param array|null $value
      * @param array|null $args
      * @return array
-     * @throws GraphQlAuthorizationException
      */
     public function resolve(
         Field $field,
@@ -52,7 +50,52 @@ class Blogs implements ResolverInterface
         array $value = null,
         array $args = null
     ) {
-        $blogData = $this->collectionFactory->create()->getData();
-        return $blogData;
+        $input = !empty($args['input']) ? $args['input'] : [];
+
+        // Default pagination values
+        $pageSize = !empty($input['page_size']) ? (int)$input['page_size'] : 10;
+        $currentPage = !empty($input['current_page']) ? (int)$input['current_page'] : 1;
+        $searchTerm = !empty($input['search']) ? $input['search'] : '';
+
+        // Validate pagination values
+        $pageSize = ($pageSize > 0) ? $pageSize : 10;
+        $currentPage = ($currentPage > 0) ? $currentPage : 1;
+
+        // Create collection
+        $collection = $this->collectionFactory->create();
+
+        // Apply search filter if provided
+        if (!empty($searchTerm)) {
+            $collection->addFieldToFilter(
+                ['title', 'content', 'author'],
+                [
+                    ['like' => '%' . $searchTerm . '%'],
+                    ['like' => '%' . $searchTerm . '%'],
+                    ['like' => '%' . $searchTerm . '%']
+                ]
+            );
+        }
+
+        // Get total count before pagination
+        $totalCount = $collection->getSize();
+        $totalPages = (int)ceil($totalCount / $pageSize);
+
+        // Apply pagination
+        $collection->setPageSize($pageSize);
+        $collection->setCurPage($currentPage);
+        $collection->setOrder('created_at', 'DESC');
+
+        // Get items
+        $items = $collection->getData();
+
+        return [
+            'blogs' => $items,
+            'total_count' => $totalCount,
+            'page_info' => [
+                'current_page' => $currentPage,
+                'page_size' => $pageSize,
+                'total_pages' => $totalPages
+            ]
+        ];
     }
 }
