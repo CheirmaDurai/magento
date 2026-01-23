@@ -23,6 +23,14 @@ input BlogSearchInput {
     search: String @doc(description: "Search blogs by title or content")
     page_size: Int @doc(description: "Number of items per page")
     current_page: Int @doc(description: "Current page number")
+    sort_orders: BlogSortInput
+}
+
+input BlogSortInput {
+    title: SortEnum
+    content: SortEnum
+    author: SortEnum
+    created_at: SortEnum
 }
 
 type Query {
