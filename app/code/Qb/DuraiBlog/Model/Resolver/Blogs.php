@@ -83,7 +83,6 @@ class Blogs implements ResolverInterface
         // Apply pagination
         $collection->setPageSize($pageSize);
         $collection->setCurPage($currentPage);
-        $collection->setOrder('created_at', 'DESC');
 
         // Get items
         $items = $collection->getData();
