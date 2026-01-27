@@ -56,6 +56,7 @@ class Blogs implements ResolverInterface
         $pageSize = !empty($input['page_size']) ? (int)$input['page_size'] : 10;
         $currentPage = !empty($input['current_page']) ? (int)$input['current_page'] : 1;
         $searchTerm = !empty($input['search']) ? $input['search'] : '';
+        $sortOrders = !empty($input['sort_orders']) ? $input['sort_orders'] : [];
 
         // Validate pagination values
         $pageSize = ($pageSize > 0) ? $pageSize : 10;
@@ -83,6 +84,11 @@ class Blogs implements ResolverInterface
         // Apply pagination
         $collection->setPageSize($pageSize);
         $collection->setCurPage($currentPage);
+
+        // Apply sorting
+        foreach($sortOrders as $field => $direction) {
+            $collection->setOrder($field, $direction);
+        }
 
         // Get items
         $items = $collection->getData();
