@@ -26,7 +26,7 @@ class SMSNotification implements NotificationInterface
     public function sendNotification($message)
     {
         // Log the notification message (this is just a placeholder)
-        $this->logger->info("SMS Notification sent: " . $message);
+        $this->logger->info("SMS Notification: " . $message);
         return true;
     }
 }

@@ -1,5 +1,5 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
     <event name="Qb_durai_blog_post_save_after">
-        <observer name="Qb_durai_blog_post_save_after_observer" instance="Qb\DuraiBlog\Observer\BlogPostSaveAfter"/>
+        <observer name="Qb_durai_blog_post_save_after_observer" instance="Qb\DuraiBlog\Observer\BlogPostSaveAfter" disabled="true"/>
     </event>
 </config>

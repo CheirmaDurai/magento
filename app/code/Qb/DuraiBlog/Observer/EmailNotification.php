@@ -26,7 +26,7 @@ class EmailNotification implements NotificationInterface
     public function sendNotification($message)
     {
         // Log the notification message (this is just a placeholder)
-        $this->logger->info("Email Notification sent: " . $message);
+        $this->logger->info("Email Notification: " . $message);
         return true;
     }
 }
