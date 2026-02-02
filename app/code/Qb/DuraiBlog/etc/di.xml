@@ -2,4 +2,6 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
     <preference for="Qb\DuraiBlog\Api\BlogRepositoryInterface" type="Qb\DuraiBlog\Model\Api\BlogRepository"/>
     <preference for="Qb\DuraiBlog\Api\Data\BlogInterface" type="Qb\DuraiBlog\Model\Blog"/>
+    <preference for="Qb\DuraiBlog\Api\NotificationInterface" type="Qb\DuraiBlog\Observer\EmailNotification"/>
+    <!--<preference for="Qb\DuraiBlog\Api\NotificationInterface" type="Qb\DuraiBlog\Observer\SMSNotification"/>-->
 </config>

@@ -44,15 +44,13 @@ class Save extends Action implements HttpPostActionInterface
                 if ($model->getId()) {
                     $message = __('Blog data updated successfully.');
                     $model->setData('updated_at', date('Y-m-d H:i:s'));
-                    $type = 'update';
                 } else {
                     $message = __('Blog data saved successfully.');
-                    $type = 'create';
                 }
                 $model->save();
                 $this->eventManager->dispatch(
                     'Qb_durai_blog_post_save_after',
-                    ['post_model' => $model, 'type' => $type]
+                    ['post_model' => $model]
                 );
                 $this->logger->info($message);
                 $this->messageManager->addSuccessMessage($message);
