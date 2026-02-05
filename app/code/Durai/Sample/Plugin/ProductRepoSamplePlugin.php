@@ -19,6 +19,11 @@ class ProductRepoSamplePlugin
         ...$args
     ) {
         $this->logger->info('Before GetById plugin called with args: ' . implode(', ', $args));
+        $this->logger->info('Before GetById plugin called with args: ' . print_r($args, true));
+        /*$args[0] = 2;
+        $this->logger->info('Before GetById plugin called with modified args: ' . print_r($args, true));
+        */
+        return $args;
     }
 
     public function aroundGetById(
