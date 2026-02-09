@@ -4,6 +4,7 @@ namespace Qb\DuraiBlog\Model\Api;
 use Magento\Framework\Exception\CouldNotDeleteException;
 use Magento\Framework\Exception\CouldNotSaveException;
 use Magento\Framework\Exception\NoSuchEntityException;
+use Magento\Framework\Event\ManagerInterface as MagentoEventManager;
 use Qb\DuraiBlog\Api\BlogRepositoryInterface;
 use Qb\DuraiBlog\Api\Data\BlogInterface;
 use Qb\DuraiBlog\Model\ResourceModel\Blog as ResourceBlog;
@@ -28,6 +29,11 @@ class BlogRepository implements BlogRepositoryInterface
     protected $collectionFactory;
 
     /**
+     * @var MagentoEventManager
+     */
+    protected $eventManager;
+
+    /**
      * @param ResourceBlog $resource
      * @param BlogFactory $blogFactory
      * @param CollectionFactory $collectionFactory
@@ -35,11 +41,13 @@ class BlogRepository implements BlogRepositoryInterface
     public function __construct(
         ResourceBlog $resource,
         BlogFactory $blogFactory,
-        CollectionFactory $collectionFactory
+        CollectionFactory $collectionFactory,
+        MagentoEventManager $eventManager
     ) {
         $this->resource = $resource;
         $this->blogFactory = $blogFactory;
         $this->collectionFactory = $collectionFactory;
+        $this->eventManager = $eventManager;
     }
 
     /**
@@ -57,6 +65,11 @@ class BlogRepository implements BlogRepositoryInterface
             }
 
             $this->resource->save($blog);
+
+            $this->eventManager->dispatch(
+                'Qb_durai_blog_post_save_after',
+                ['post_model' => $blog]
+            );
         } catch (\Exception $e) {
             throw new CouldNotSaveException(__($e->getMessage()));
         }

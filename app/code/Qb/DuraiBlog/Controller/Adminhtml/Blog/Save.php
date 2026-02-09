@@ -4,6 +4,8 @@ namespace Qb\DuraiBlog\Controller\Adminhtml\Blog;
 use Magento\Backend\App\Action;
 use Magento\Framework\App\Action\HttpPostActionInterface;
 use Magento\Backend\App\Action\Context;
+use Magento\Framework\Event\ManagerInterface as MagentoEventManager;
+use Psr\Log\LoggerInterface;
 use Qb\DuraiBlog\Model\BlogFactory;
 
 class Save extends Action implements HttpPostActionInterface
@@ -11,6 +13,8 @@ class Save extends Action implements HttpPostActionInterface
     const ADMIN_RESOURCE = 'Qb_DuraiBlog::edit';
 
     protected $blogFactory;
+    protected $eventManager;
+    protected $logger;
 
     /**
      * Index constructor.
@@ -20,10 +24,14 @@ class Save extends Action implements HttpPostActionInterface
      */
     public function __construct(
         Context $context,
-        BlogFactory $blogFactory
+        BlogFactory $blogFactory,
+        MagentoEventManager $eventManager,
+        LoggerInterface $logger
     ) {
         parent::__construct($context);
         $this->blogFactory = $blogFactory;
+        $this->eventManager = $eventManager;
+        $this->logger = $logger;
     }
 
     public function execute()
@@ -40,6 +48,11 @@ class Save extends Action implements HttpPostActionInterface
                     $message = __('Blog data saved successfully.');
                 }
                 $model->save();
+                $this->logger->info($message);
+                $this->eventManager->dispatch(
+                    'Qb_durai_blog_post_save_after',
+                    ['post_model' => $model]
+                );
                 $this->messageManager->addSuccessMessage($message);
             } catch (\Exception $e) {
                 $this->messageManager->addErrorMessage(__('Error saving data: %1', $e->getMessage()));
