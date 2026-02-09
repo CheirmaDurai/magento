@@ -48,11 +48,11 @@ class Save extends Action implements HttpPostActionInterface
                     $message = __('Blog data saved successfully.');
                 }
                 $model->save();
+                $this->logger->info($message);
                 $this->eventManager->dispatch(
                     'Qb_durai_blog_post_save_after',
                     ['post_model' => $model]
                 );
-                $this->logger->info($message);
                 $this->messageManager->addSuccessMessage($message);
             } catch (\Exception $e) {
                 $this->messageManager->addErrorMessage(__('Error saving data: %1', $e->getMessage()));
