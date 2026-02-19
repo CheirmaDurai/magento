@@ -21,4 +21,24 @@
     <preference for="Durai\Sample\Service\SampleInterface" type="Durai\Sample\Service\Sample" />
     <!-- <preference for="Magento\Catalog\Model\Product" type="Durai\Sample\Model\Catalog\Product" /> -->
 
+    <virtualType name="Durai\Sample\Example\VirtualTypeExample" type="Durai\Sample\Example\ClassA">
+        <arguments>
+            <argument name="name" xsi:type="string">Virtual Type Example</argument>
+        </arguments>
+    </virtualType>
+
+    <type name="Durai\Sample\Example\VirtualType">
+        <arguments>
+            <argument name="classA" xsi:type="object">Durai\Sample\Example\VirtualTypeExample</argument>
+        </arguments>
+    </type>
+
+    <type name="Magento\Framework\Console\CommandListInterface">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="virtual-type" xsi:type="object">Durai\Sample\Console\Command\VirtualType</item>
+            </argument>
+        </arguments>
+    </type>
+
 </config>
