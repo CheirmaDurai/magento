@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="QbPaymentLinkConfig" type="Magento\Payment\Gateway\Config\Config">
+        <arguments>
+            <argument name="methodCode" xsi:type="string">qb_checkoutcom_payment_link</argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="QbPaymentLinkConfigValueHandler" type="Magento\Payment\Gateway\Config\ConfigValueHandler">
+        <arguments>
+            <argument name="configInterface" xsi:type="object">QbPaymentLinkConfig</argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="QbPaymentLinkValueHandlerPool" type="Magento\Payment\Gateway\Config\ValueHandlerPool">
+        <arguments>
+            <argument name="handlers" xsi:type="array">
+                <item name="default" xsi:type="string">QbPaymentLinkConfigValueHandler</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <type name="Qb\Checkoutcom\Model\PaymentMethod\PaymentLink">
+        <arguments>
+            <argument name="valueHandlerPool" xsi:type="object">QbPaymentLinkValueHandlerPool</argument>
+        </arguments>
+    </type>
+</config>
