@@ -20,9 +20,28 @@
         </arguments>
     </virtualType>
 
+    <type name="Qb\Checkoutcom\Gateway\Command\AuthorizeCommand">
+        <arguments>
+            <argument name="requestBuilder" xsi:type="object">Qb\Checkoutcom\Gateway\Request\AuthorizeRequest</argument>
+            <argument name="transferFactory" xsi:type="object">Qb\Checkoutcom\Gateway\Http\TransferFactory</argument>
+            <argument name="client" xsi:type="object">Qb\Checkoutcom\Gateway\Http\Client\PaymentLink</argument>
+            <argument name="handler" xsi:type="object">Qb\Checkoutcom\Gateway\Response\AuthorizationHandler</argument>
+        </arguments>
+    </type>
+
+    <!-- Command Pool -->
+    <virtualType name="Qb\Checkoutcom\Gateway\Command\CommandPool" type="Magento\Payment\Gateway\Command\CommandPool">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="authorize" xsi:type="string">Qb\Checkoutcom\Gateway\Command\AuthorizeCommand</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
     <type name="Qb\Checkoutcom\Model\PaymentMethod\PaymentLink">
         <arguments>
             <argument name="valueHandlerPool" xsi:type="object">QbPaymentLinkValueHandlerPool</argument>
+            <argument name="commandPool" xsi:type="object">Qb\Checkoutcom\Gateway\Command\CommandPool</argument>
         </arguments>
     </type>
 </config>
