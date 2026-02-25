@@ -17,10 +17,9 @@ class AuthorizationHandler implements HandlerInterface
 
         //$logger->info('Payment data: ' . print_r($payment->getData(), true));
 
-        if (isset($response['link'])) {
+        if (!empty($response)) {
             $payment->setAdditionalInformation(
-                'checkout_redirect_url',
-                $response['link']
+                'checkoutcom_payment_link_response', $response
             );
         }
     }
