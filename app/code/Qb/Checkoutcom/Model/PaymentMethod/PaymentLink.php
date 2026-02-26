@@ -2,7 +2,6 @@
 namespace Qb\Checkoutcom\Model\PaymentMethod;
 
 use Magento\Framework\Event\ManagerInterface;
-use Magento\Payment\Model\Method\AbstractMethod;
 use Magento\Payment\Model\Method\Adapter;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Payment\Gateway\Config\ValueHandlerPool;
@@ -20,6 +19,7 @@ class PaymentLink extends Adapter
     protected $_valueHandlerPool;
     protected $_validatorPool;
     protected $_commandPool;
+    protected $logger;
 
     public function __construct(
         ManagerInterface $eventManager,
@@ -33,6 +33,7 @@ class PaymentLink extends Adapter
         ?CommandManagerInterface $commandExecutor = null,
         ?LoggerInterface $logger = null
     ) {
+        $this->logger = $logger;
         return parent::__construct(
             $eventManager,
             $valueHandlerPool,

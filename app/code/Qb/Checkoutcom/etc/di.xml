@@ -42,6 +42,7 @@
         <arguments>
             <argument name="valueHandlerPool" xsi:type="object">QbPaymentLinkValueHandlerPool</argument>
             <argument name="commandPool" xsi:type="object">Qb\Checkoutcom\Gateway\Command\CommandPool</argument>
+            <argument name="logger" xsi:type="object">Psr\Log\LoggerInterface</argument>
         </arguments>
     </type>
 </config>
