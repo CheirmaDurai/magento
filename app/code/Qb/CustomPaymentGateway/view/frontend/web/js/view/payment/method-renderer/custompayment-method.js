@@ -5,7 +5,7 @@ define([
 
     return Component.extend({
         defaults: {
-            template: 'Qb_CheckoutPaymentGateway/payment/checkoutpayment'
+            template: 'Qb_CustomPaymentGateway/payment/custompayment'
         },
         getTitle: function () {
             return this.item.title;

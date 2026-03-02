@@ -9,12 +9,13 @@ use Magento\Store\Model\ScopeInterface;
 use Magento\Framework\Encryption\EncryptorInterface;
 use Psr\Log\LoggerInterface;
 use Laminas\Http\Client;
+use Qb\Checkoutcom\Model\PaymentMethod\PaymentLink as PaymentLinkMethod;
 
 class PaymentLink implements ClientInterface
 {
     const PAYMENT_LINK_ENDPOINT = 'payment-links';
-    const XML_PATH_API_URL = 'payment/qb_checkoutcom_payment_link/api_endpoint';
-    const XML_PATH_API_KEY = 'payment/qb_checkoutcom_payment_link/secret_api_key';
+    const XML_PATH_API_URL = 'payment/' . PaymentLinkMethod::METHOD_CODE . '/api_endpoint';
+    const XML_PATH_API_KEY = 'payment/' . PaymentLinkMethod::METHOD_CODE . '/secret_api_key';
 
     protected $client;
     protected $scopeConfig;

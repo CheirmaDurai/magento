@@ -5,7 +5,7 @@
     <type name="Magento\Payment\Model\MethodList">
         <arguments>
             <argument name="methods" xsi:type="array">
-                <item name="qb_checkoutpaymentgateway" xsi:type="object">Qb\CheckoutPaymentGateway\Model\PaymentMethod</item>
+                <item name="qb_custompaymentgateway" xsi:type="object">Qb\CustomPaymentGateway\Model\PaymentMethod</item>
             </argument>
         </arguments>
     </type>
