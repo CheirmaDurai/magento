@@ -13,7 +13,7 @@ use Psr\Log\LoggerInterface;
 
 class PaymentLink extends Adapter
 {
-    protected $_code = 'qb_checkoutcom_payment_link';
+    const METHOD_CODE = 'qb_checkoutcom_payment_link';
     protected $_formBlockType = \Magento\Payment\Block\Form\Cc::class;
     protected $_infoBlockType = \Magento\Payment\Block\Info::class;
     protected $_valueHandlerPool;
@@ -38,7 +38,7 @@ class PaymentLink extends Adapter
             $eventManager,
             $valueHandlerPool,
             $paymentDataObjectFactory,
-            $this->_code,
+            self::METHOD_CODE,
             $this->_formBlockType,
             $this->_infoBlockType,
             $commandPool,

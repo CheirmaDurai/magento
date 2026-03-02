@@ -7,11 +7,12 @@ use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Store\Model\ScopeInterface;
 use Magento\Framework\Encryption\EncryptorInterface;
 use Psr\Log\LoggerInterface;
+use Qb\Checkoutcom\Model\PaymentMethod\PaymentLink;
 
 class AuthorizeRequest implements BuilderInterface
 {
-    const XML_PATH_3D_SECURE = 'payment/qb_checkoutcom_payment_link/3d_secure_authentication';
-    const XML_PATH_PROCESSING_CHANNEL_ID = 'payment/qb_checkoutcom_payment_link/processing_channel_id';
+    const XML_PATH_3D_SECURE = 'payment/' . PaymentLink::METHOD_CODE . '/3d_secure_authentication';
+    const XML_PATH_PROCESSING_CHANNEL_ID = 'payment/' . PaymentLink::METHOD_CODE . '/processing_channel_id';
 
     protected $scopeConfig;
     protected $encryptor;
@@ -56,6 +57,9 @@ class AuthorizeRequest implements BuilderInterface
             "customer" => [
                 "name" => $billingAddress->getFirstname() . ' ' . $billingAddress->getLastname(),
                 "email" => $billingAddress->getEmail(),
+            ],
+            'metadata' => [
+                'order_id' => $order->getOrderIncrementId(),
             ],
             "3ds" => [
                 "enabled" => $threeDSecure === '1' ? true : false,
