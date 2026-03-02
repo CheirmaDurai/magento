@@ -3,7 +3,7 @@
     <system>
         <section id="payment">
             <group id="qb_custompaymentgateway" translate="label" type="text" sortOrder="99" showInDefault="1" showInWebsite="1" showInStore="1">
-                <label>Custom Payment</label>
+                <label>Custom Payment Method</label>
 
                 <field id="active" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="0">
                     <label>Enabled</label>
