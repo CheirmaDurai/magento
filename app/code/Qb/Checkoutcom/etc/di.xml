@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="QbPaymentLinkConfig" type="Magento\Payment\Gateway\Config\Config">
+        <arguments>
+            <argument name="methodCode" xsi:type="string">qb_checkoutcom_payment_link</argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="QbPaymentLinkConfigValueHandler" type="Magento\Payment\Gateway\Config\ConfigValueHandler">
+        <arguments>
+            <argument name="configInterface" xsi:type="object">QbPaymentLinkConfig</argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="QbPaymentLinkValueHandlerPool" type="Magento\Payment\Gateway\Config\ValueHandlerPool">
+        <arguments>
+            <argument name="handlers" xsi:type="array">
+                <item name="default" xsi:type="string">QbPaymentLinkConfigValueHandler</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <type name="Qb\Checkoutcom\Gateway\Command\AuthorizeCommand">
+        <arguments>
+            <argument name="requestBuilder" xsi:type="object">Qb\Checkoutcom\Gateway\Request\AuthorizeRequest</argument>
+            <argument name="transferFactory" xsi:type="object">Qb\Checkoutcom\Gateway\Http\TransferFactory</argument>
+            <argument name="client" xsi:type="object">Qb\Checkoutcom\Gateway\Http\Client\PaymentLink</argument>
+            <argument name="handler" xsi:type="object">Qb\Checkoutcom\Gateway\Response\AuthorizationHandler</argument>
+        </arguments>
+    </type>
+
+    <!-- Command Pool -->
+    <virtualType name="Qb\Checkoutcom\Gateway\Command\CommandPool" type="Magento\Payment\Gateway\Command\CommandPool">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="authorize" xsi:type="string">Qb\Checkoutcom\Gateway\Command\AuthorizeCommand</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <type name="Qb\Checkoutcom\Model\PaymentMethod\PaymentLink">
+        <arguments>
+            <argument name="valueHandlerPool" xsi:type="object">QbPaymentLinkValueHandlerPool</argument>
+            <argument name="commandPool" xsi:type="object">Qb\Checkoutcom\Gateway\Command\CommandPool</argument>
+            <argument name="logger" xsi:type="object">Psr\Log\LoggerInterface</argument>
+        </arguments>
+    </type>
+</config>

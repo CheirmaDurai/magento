@@ -1,0 +1,20 @@
+{
+    "name": "qb/checkoutcom",
+    "description": "Module to implement checkoutcom payment methods.",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "require": {
+        "magento/module-payment": "100.1.*",
+        "magento/module-checkout": "100.1.*",
+        "magento/module-sales": "100.1.*"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Qb\\Checkoutcom\\": ""
+        }
+    }
+}
+
