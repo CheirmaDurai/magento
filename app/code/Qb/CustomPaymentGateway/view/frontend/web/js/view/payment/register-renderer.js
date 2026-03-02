@@ -10,8 +10,8 @@ define(
         'use strict';
         rendererList.push(
             {
-                type: 'qb_checkoutpaymentgateway',
-                component: 'Qb_CheckoutPaymentGateway/js/view/payment/method-renderer/checkoutpayment-method'
+                type: 'qb_custompaymentgateway',
+                component: 'Qb_CustomPaymentGateway/js/view/payment/method-renderer/custompayment-method'
             },
             // other payment method renderers if required
         );
