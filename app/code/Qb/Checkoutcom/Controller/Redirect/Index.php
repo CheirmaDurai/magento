@@ -20,6 +20,11 @@ class Index extends Action implements HttpGetActionInterface
     public function execute()
     {
         $order = $this->checkoutSession->getLastRealOrder();
+        $order->setState(\Magento\Sales\Model\Order::STATE_PENDING_PAYMENT)
+            ->setStatus(\Magento\Sales\Model\Order::STATE_PENDING_PAYMENT);
+
+        $order->save();
+
         $checkoutResponse = $order->getPayment()->getAdditionalInformation('checkoutcom_payment_link_response');
 
         if (isset($checkoutResponse['_links']['redirect']['href'])) {
