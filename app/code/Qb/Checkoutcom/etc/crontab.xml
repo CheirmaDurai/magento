@@ -1,8 +1,8 @@
 <?xml version="1.0"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
-    <group id="default">
-        <job name="qb_checkoutcom_process_webhook_data" instance="Qb\Checkoutcom\Model\Cron\ProcessWebhookData" method="execute">
-            <schedule>*/5 * * * *</schedule>
+    <group id="qb_checkoutcom">
+        <job name="qb_checkoutcom_check_payment_status" instance="Qb\Checkoutcom\Model\Cron\CheckPaymentStatus" method="execute">
+            <schedule>*/2 * * * *</schedule>
         </job>
     </group>
 </config>
