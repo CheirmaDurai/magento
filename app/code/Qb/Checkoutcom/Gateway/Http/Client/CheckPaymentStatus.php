@@ -13,8 +13,6 @@ use Qb\Checkoutcom\Model\PaymentMethod\PaymentLink as PaymentLinkMethod;
 
 class CheckPaymentStatus implements ClientInterface
 {
-    const PAYMENT_LINK_DETAILS_PATH = 'payment-links';
-    //https://{prefix}.api.sandbox.checkout.com/payment-links/{id}
     const XML_PATH_API_URL = 'payment/' . PaymentLinkMethod::METHOD_CODE . '/api_endpoint';
     const XML_PATH_API_KEY = 'payment/' . PaymentLinkMethod::METHOD_CODE . '/secret_api_key';
 
@@ -41,14 +39,12 @@ class CheckPaymentStatus implements ClientInterface
         $apiKey = $this->encryptor->decrypt($this->scopeConfig->getValue(self::XML_PATH_API_KEY, ScopeInterface::SCOPE_STORE));
 
         $body = $transferObject->getBody();
-        $paymentId = $body['payment_id'];
-
-        $this->logger->info('Checking payment status for ID: ' . $paymentId);
+        $paymentLinkId = $body['payment_link_id'];
 
         try {
-            $apiUrl .= self::PAYMENT_LINK_DETAILS_PATH . '/' . $paymentId;
+            $apiUrl = __('%1/payment-links/%2', rtrim($apiUrl, '/'), $paymentLinkId)->render();
+            $this->logger->info('CheckPaymentStatus URL: ' . $apiUrl);
             $this->client->setUri($apiUrl);
-            $this->logger->error('CheckPaymentStatus URL: ' . $apiUrl);
 
             $this->client->setMethod('GET');
             $this->client->setHeaders([

@@ -18,12 +18,12 @@ class CheckPaymentStatus implements BuilderInterface
     {
         $this->logger->info('CheckPaymentStatus request: ' . print_r($buildSubject, true));
 
-        if (!isset($buildSubject['payment_id'])) {
-            throw new \InvalidArgumentException('Payment ID is required');
+        if (empty($buildSubject['payment_link_id'])) {
+            throw new \InvalidArgumentException('Payment Link ID is required');
         }
 
         return [
-            'payment_id' => $buildSubject['payment_id']
+            'payment_link_id' => $buildSubject['payment_link_id']
         ];
     }
 }

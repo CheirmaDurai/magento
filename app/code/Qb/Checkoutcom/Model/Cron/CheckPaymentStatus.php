@@ -4,6 +4,7 @@ namespace Qb\Checkoutcom\Model\Cron;
 
 use Magento\Sales\Model\ResourceModel\Order\CollectionFactory as OrderCollectionFactory;
 use Magento\Payment\Gateway\Command\CommandPoolInterface;
+use Magento\Payment\Gateway\Command\CommandException;
 use Psr\Log\LoggerInterface;
 use Qb\Checkoutcom\Model\PaymentMethod\PaymentLink;
 
@@ -57,18 +58,15 @@ class CheckPaymentStatus
 
         foreach ($orders as $order) {
             $additionalInfo = json_decode($order->getData('additional_information'), true);
-            $paymentId = $additionalInfo['checkoutcom_payment_link_response']['id'] ?? null;
-            $this->logger->info("Processing order ID: " . $order->getId());
+            $paymentLinkId = $additionalInfo['checkoutcom_payment_link_response']['id'] ?? null;
             $this->logger->info("Processing order Increment ID: " . $order->getIncrementId());
-            $this->logger->info("Payment Id: " . $paymentId);
 
             try {
                 $this->commandPool->get('check_payment_status')->execute(
-                    ['payment_id' => $paymentId]
+                    ['payment_link_id' => $paymentLinkId]
                 );
-            } catch (\Magento\Payment\Gateway\Command\CommandException $e) {
-                // Handle exceptions (e.g., API errors, validation failures)
-                // Log the error or display a message
+            } catch (CommandException $e) {
+                $this->logger->error('CommandException occurred while getting the details of checkout.com payment link: ' . $e->getMessage());
             }
         }
     }
