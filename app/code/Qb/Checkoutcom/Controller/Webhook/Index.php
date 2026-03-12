@@ -1,4 +1,7 @@
 <?php
+/**
+ * Checkout.com webhook controller to handle incoming webhook requests from Checkout.com
+ */
 namespace Qb\Checkoutcom\Controller\Webhook;
 
 use Magento\Framework\App\RequestInterface;

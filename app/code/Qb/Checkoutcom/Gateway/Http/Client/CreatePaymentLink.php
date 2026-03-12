@@ -11,7 +11,7 @@ use Psr\Log\LoggerInterface;
 use Laminas\Http\Client;
 use Qb\Checkoutcom\Model\PaymentMethod\PaymentLink as PaymentLinkMethod;
 
-class PaymentLink implements ClientInterface
+class CreatePaymentLink implements ClientInterface
 {
     const PAYMENT_LINK_ENDPOINT = 'payment-links';
     const XML_PATH_API_URL = 'payment/' . PaymentLinkMethod::METHOD_CODE . '/api_endpoint';
@@ -50,8 +50,6 @@ class PaymentLink implements ClientInterface
             ]);
 
             $this->client->setRawBody(json_encode($transferObject->getBody()));
-            $this->logger->info('CreatePaymentLink link API URL: ' . $apiUrl);
-            $this->logger->info('CreatePaymentLink request body: ' . print_r($transferObject->getBody(), true));
             $response = $this->client->send();
 
             return [

@@ -34,7 +34,6 @@ class CheckPaymentStatus implements HandlerInterface
 
     public function handle(array $handlingSubject, array $response)
     {
-        $this->logger->info('CheckPaymentStatus response: ' . print_r($response, true));
         if (!empty($response['error'])) {
             $this->logger->error('Error in CheckPaymentStatus response: ' . $response['error']);
             return;

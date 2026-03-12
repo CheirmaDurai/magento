@@ -24,7 +24,7 @@
         <arguments>
             <argument name="requestBuilder" xsi:type="object">Qb\Checkoutcom\Gateway\Request\CreatePaymentLinkRequest</argument>
             <argument name="transferFactory" xsi:type="object">Qb\Checkoutcom\Gateway\Http\TransferFactory</argument>
-            <argument name="client" xsi:type="object">Qb\Checkoutcom\Gateway\Http\Client\PaymentLink</argument>
+            <argument name="client" xsi:type="object">Qb\Checkoutcom\Gateway\Http\Client\CreatePaymentLink</argument>
             <argument name="handler" xsi:type="object">Qb\Checkoutcom\Gateway\Response\CreatePaymentLinkHandler</argument>
         </arguments>
     </type>

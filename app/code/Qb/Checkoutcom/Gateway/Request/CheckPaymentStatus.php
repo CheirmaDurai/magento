@@ -16,8 +16,6 @@ class CheckPaymentStatus implements BuilderInterface
 
     public function build(array $buildSubject)
     {
-        $this->logger->info('CheckPaymentStatus request: ' . print_r($buildSubject, true));
-
         if (empty($buildSubject['payment_link_id'])) {
             throw new \InvalidArgumentException('Payment Link ID is required');
         }

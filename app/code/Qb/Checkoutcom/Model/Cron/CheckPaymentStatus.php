@@ -1,5 +1,9 @@
 <?php
-
+/**
+ * Cron class to check the payment status of pending orders with Checkout.com payment method and update the order status accordingly.
+ * Ideally the logic should be done in the webhook controller but the webhook url is not reachable for checkout.com
+ *  since it's private url(localhost).
+ */
 namespace Qb\Checkoutcom\Model\Cron;
 
 use Magento\Sales\Model\ResourceModel\Order\CollectionFactory as OrderCollectionFactory;
@@ -44,8 +48,6 @@ class CheckPaymentStatus
      */
     public function execute()
     {
-        $this->logger->info("Qb_Checkoutcom cron job executed: Processing webhook data.");
-
         $orders = $this->orderCollectionFactory->create()
             ->addFieldToFilter('status', 'pending_payment')
             ->addFieldToSelect('*');
@@ -64,7 +66,6 @@ class CheckPaymentStatus
             $paymentModel = $this->paymentTransactionFactory->create();
             $payment = $paymentModel->load($order->getIncrementId(), 'order_increment_id');
             $paymentLinkId = $payment->getData('payment_link_id');
-            $this->logger->info("payment data: " . json_encode($payment->getData()));
             $this->logger->info("Processing order Increment ID: " . $order->getIncrementId());
 
             try {
