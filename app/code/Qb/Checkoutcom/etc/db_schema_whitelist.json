@@ -1,0 +1,17 @@
+{
+    "qb_checkoutcom_payment_transaction": {
+        "column": {
+            "id": true,
+            "order_id": true,
+            "order_increment_id": true,
+            "payment_link_id": true,
+            "request_data": true,
+            "response_data": true,
+            "comment": true,
+            "created_at": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}

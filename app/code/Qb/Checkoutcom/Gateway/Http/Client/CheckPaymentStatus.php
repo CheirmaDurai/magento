@@ -11,9 +11,8 @@ use Psr\Log\LoggerInterface;
 use Laminas\Http\Client;
 use Qb\Checkoutcom\Model\PaymentMethod\PaymentLink as PaymentLinkMethod;
 
-class PaymentLink implements ClientInterface
+class CheckPaymentStatus implements ClientInterface
 {
-    const PAYMENT_LINK_ENDPOINT = 'payment-links';
     const XML_PATH_API_URL = 'payment/' . PaymentLinkMethod::METHOD_CODE . '/api_endpoint';
     const XML_PATH_API_KEY = 'payment/' . PaymentLinkMethod::METHOD_CODE . '/secret_api_key';
 
@@ -39,26 +38,26 @@ class PaymentLink implements ClientInterface
         $apiUrl = $this->scopeConfig->getValue(self::XML_PATH_API_URL, ScopeInterface::SCOPE_STORE);
         $apiKey = $this->encryptor->decrypt($this->scopeConfig->getValue(self::XML_PATH_API_KEY, ScopeInterface::SCOPE_STORE));
 
-        $this->logger->info('API URL: ' . $apiUrl);
-        $this->logger->info('API KEY: ' . $apiKey);
-        $this->logger->info('PaymentLink request body: ' . print_r($transferObject->getBody(), true));
+        $body = $transferObject->getBody();
+        $paymentLinkId = $body['payment_link_id'];
 
         try {
-            $apiUrl .= self::PAYMENT_LINK_ENDPOINT;
+            $apiUrl = __('%1/payment-links/%2', rtrim($apiUrl, '/'), $paymentLinkId)->render();
+            $this->logger->info('Payment Link details API URL: ' . $apiUrl);
             $this->client->setUri($apiUrl);
 
-            $this->client->setMethod('POST');
+            $this->client->setMethod('GET');
             $this->client->setHeaders([
                 'Authorization' => 'Bearer ' . $apiKey,
                 'Content-Type' => 'application/json'
             ]);
 
-            $this->client->setRawBody(json_encode($transferObject->getBody()));
             $response = $this->client->send();
 
             return json_decode($response->getBody(), true);
         } catch (\Exception $e) {
-            $this->logger->info('PaymentLink placeRequest execption: ' . $e->getMessage());
+            $this->logger->error('CheckPaymentStatus placeRequest exception: ' . $e->getMessage());
+            return ['error' => $e->getMessage()];
         }
     }
 }

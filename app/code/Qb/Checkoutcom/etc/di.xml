@@ -20,20 +20,30 @@
         </arguments>
     </virtualType>
 
-    <type name="Qb\Checkoutcom\Gateway\Command\AuthorizeCommand">
+    <type name="Qb\Checkoutcom\Gateway\Command\CreatePaymentLinkCommand">
         <arguments>
-            <argument name="requestBuilder" xsi:type="object">Qb\Checkoutcom\Gateway\Request\AuthorizeRequest</argument>
+            <argument name="requestBuilder" xsi:type="object">Qb\Checkoutcom\Gateway\Request\CreatePaymentLinkRequest</argument>
             <argument name="transferFactory" xsi:type="object">Qb\Checkoutcom\Gateway\Http\TransferFactory</argument>
-            <argument name="client" xsi:type="object">Qb\Checkoutcom\Gateway\Http\Client\PaymentLink</argument>
-            <argument name="handler" xsi:type="object">Qb\Checkoutcom\Gateway\Response\AuthorizationHandler</argument>
+            <argument name="client" xsi:type="object">Qb\Checkoutcom\Gateway\Http\Client\CreatePaymentLink</argument>
+            <argument name="handler" xsi:type="object">Qb\Checkoutcom\Gateway\Response\CreatePaymentLinkHandler</argument>
         </arguments>
     </type>
+
+    <virtualType name="CheckPaymentStatusCommand" type="Magento\Payment\Gateway\Command\GatewayCommand">
+        <arguments>
+            <argument name="requestBuilder" xsi:type="object">Qb\Checkoutcom\Gateway\Request\CheckPaymentStatus</argument>
+            <argument name="transferFactory" xsi:type="object">Qb\Checkoutcom\Gateway\Http\TransferFactory</argument>
+            <argument name="client" xsi:type="object">Qb\Checkoutcom\Gateway\Http\Client\CheckPaymentStatus</argument>
+            <argument name="handler" xsi:type="object">Qb\Checkoutcom\Gateway\Response\CheckPaymentStatus</argument>
+        </arguments>
+    </virtualType>
 
     <!-- Command Pool -->
     <virtualType name="Qb\Checkoutcom\Gateway\Command\CommandPool" type="Magento\Payment\Gateway\Command\CommandPool">
         <arguments>
             <argument name="commands" xsi:type="array">
-                <item name="authorize" xsi:type="string">Qb\Checkoutcom\Gateway\Command\AuthorizeCommand</item>
+                <item name="create_payment_link" xsi:type="string">Qb\Checkoutcom\Gateway\Command\CreatePaymentLinkCommand</item>
+                <item name="check_payment_status" xsi:type="string">CheckPaymentStatusCommand</item>
             </argument>
         </arguments>
     </virtualType>
@@ -43,6 +53,15 @@
             <argument name="valueHandlerPool" xsi:type="object">QbPaymentLinkValueHandlerPool</argument>
             <argument name="commandPool" xsi:type="object">Qb\Checkoutcom\Gateway\Command\CommandPool</argument>
             <argument name="logger" xsi:type="object">Psr\Log\LoggerInterface</argument>
+        </arguments>
+    </type>
+
+    <type name="Qb\Checkoutcom\Model\Cron\CheckPaymentStatus">
+        <arguments>
+            <argument name="orderCollectionFactory" xsi:type="object">Magento\Sales\Model\ResourceModel\Order\CollectionFactory</argument>
+            <argument name="commandPool" xsi:type="object">Qb\Checkoutcom\Gateway\Command\CommandPool</argument>
+            <argument name="logger" xsi:type="object">Psr\Log\LoggerInterface</argument>
+            <argument name="paymentTransactionFactory" xsi:type="object">Qb\Checkoutcom\Model\PaymentTransactionFactory</argument>
         </arguments>
     </type>
 </config>

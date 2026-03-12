@@ -6,7 +6,8 @@
             <qb_checkoutcom_payment_link>
                 <active>1</active>
                 <debug>1</debug>
-                <can_authorize>1</can_authorize>
+                <can_initialize>1</can_initialize>
+                <can_authorize>0</can_authorize>
                 <can_capture>0</can_capture>
                 <can_use_checkout>1</can_use_checkout>
                 <can_use_internal>0</can_use_internal>
