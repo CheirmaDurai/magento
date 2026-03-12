@@ -39,10 +39,6 @@ class PaymentLink implements ClientInterface
         $apiUrl = $this->scopeConfig->getValue(self::XML_PATH_API_URL, ScopeInterface::SCOPE_STORE);
         $apiKey = $this->encryptor->decrypt($this->scopeConfig->getValue(self::XML_PATH_API_KEY, ScopeInterface::SCOPE_STORE));
 
-        $this->logger->info('API URL: ' . $apiUrl);
-        $this->logger->info('API KEY: ' . $apiKey);
-        $this->logger->info('PaymentLink request body: ' . print_r($transferObject->getBody(), true));
-
         try {
             $apiUrl .= self::PAYMENT_LINK_ENDPOINT;
             $this->client->setUri($apiUrl);
@@ -54,6 +50,8 @@ class PaymentLink implements ClientInterface
             ]);
 
             $this->client->setRawBody(json_encode($transferObject->getBody()));
+            $this->logger->info('Payment link API URL: ' . $apiUrl);
+            $this->logger->info('PaymentLink request body: ' . print_r($transferObject->getBody(), true));
             $response = $this->client->send();
 
             return json_decode($response->getBody(), true);

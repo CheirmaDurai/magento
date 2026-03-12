@@ -16,18 +16,12 @@ class PaymentLink extends Adapter
     const METHOD_CODE = 'qb_checkoutcom_payment_link';
     protected $_formBlockType = \Magento\Payment\Block\Form\Cc::class;
     protected $_infoBlockType = \Magento\Payment\Block\Info::class;
-    protected $_valueHandlerPool;
-    protected $_validatorPool;
-    protected $_commandPool;
     protected $logger;
 
     public function __construct(
         ManagerInterface $eventManager,
         ValueHandlerPool $valueHandlerPool,
         PaymentDataObjectFactory $paymentDataObjectFactory,
-        //$code,
-        //$formBlockType,
-        //$infoBlockType,
         ?CommandPoolInterface $commandPool = null,
         ?ValidatorPoolInterface $validatorPool = null,
         ?CommandManagerInterface $commandExecutor = null,

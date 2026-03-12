@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+    <table name="qb_checkoutcom_payment_transaction" resource="default" engine="innodb" comment="Table to store checkout.com payment details">
+        <column xsi:type="bigint" name="id" unsigned="true" nullable="false" identity="true"/>
+        <column xsi:type="int" name="order_id" unsigned="true" nullable="true" comment="Order ID"/>
+        <column xsi:type="varchar" name="order_increment_id" nullable="false" length="50" comment="Order Increment ID"/>
+        <column xsi:type="varchar" name="payment_link_id" length="50" comment="Payment Link ID" />
+        <column xsi:type="json" name="request_data" nullable="true" comment="Request data passed to the Checkout.com API"/>
+        <column xsi:type="json" name="response_data" nullable="true" comment="Response data received from Checkout.com"/>
+        <column xsi:type="text" name="comment" nullable="true" />
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" on_update="false" comment="Creation Time"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+    </table>
+</schema>

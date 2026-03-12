@@ -7,11 +7,13 @@ use Magento\Payment\Gateway\Command\CommandPoolInterface;
 use Magento\Payment\Gateway\Command\CommandException;
 use Psr\Log\LoggerInterface;
 use Qb\Checkoutcom\Model\PaymentMethod\PaymentLink;
+use Qb\Checkoutcom\Model\PaymentTransactionFactory;
 
 class CheckPaymentStatus
 {
     protected $orderCollectionFactory;
     protected $commandPool;
+    protected $paymentTransactionFactory;
 
     /**
      * @var LoggerInterface
@@ -26,11 +28,13 @@ class CheckPaymentStatus
     public function __construct(
         OrderCollectionFactory $orderCollectionFactory,
         LoggerInterface $logger,
-        CommandPoolInterface $commandPool
+        CommandPoolInterface $commandPool,
+        PaymentTransactionFactory $paymentTransactionFactory
     ) {
         $this->orderCollectionFactory = $orderCollectionFactory;
         $this->logger = $logger;
         $this->commandPool = $commandPool;
+        $this->paymentTransactionFactory = $paymentTransactionFactory;
     }
 
     /**
@@ -57,8 +61,10 @@ class CheckPaymentStatus
         $this->logger->info("Found " . count($orders) . " pending orders with payment method " . PaymentLink::METHOD_CODE);
 
         foreach ($orders as $order) {
-            $additionalInfo = json_decode($order->getData('additional_information'), true);
-            $paymentLinkId = $additionalInfo['checkoutcom_payment_link_response']['id'] ?? null;
+            $paymentModel = $this->paymentTransactionFactory->create();
+            $payment = $paymentModel->load($order->getIncrementId(), 'order_increment_id');
+            $paymentLinkId = $payment->getData('payment_link_id');
+            $this->logger->info("payment data: " . json_encode($payment->getData()));
             $this->logger->info("Processing order Increment ID: " . $order->getIncrementId());
 
             try {

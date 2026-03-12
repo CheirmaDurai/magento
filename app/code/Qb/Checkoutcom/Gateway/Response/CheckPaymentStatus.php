@@ -7,6 +7,7 @@ use Magento\Sales\Model\Service\InvoiceService;
 use Magento\Framework\DB\TransactionFactory;
 use Magento\Payment\Gateway\Response\HandlerInterface;
 use Psr\Log\LoggerInterface;
+use Qb\Checkoutcom\Model\PaymentTransactionFactory;
 
 class CheckPaymentStatus implements HandlerInterface
 {
@@ -14,18 +15,21 @@ class CheckPaymentStatus implements HandlerInterface
     protected $invoiceService;
     protected $transactionFactory;
     protected $logger;
+    protected $paymentTransactionFactory;
 
     public function __construct(
         OrderFactory $orderFactory,
         InvoiceService $invoiceService,
         TransactionFactory $transactionFactory,
-        LoggerInterface $logger
+        LoggerInterface $logger,
+        PaymentTransactionFactory $paymentTransactionFactory
     )
     {
         $this->orderFactory = $orderFactory;
         $this->invoiceService = $invoiceService;
         $this->transactionFactory = $transactionFactory;
         $this->logger = $logger;
+        $this->paymentTransactionFactory = $paymentTransactionFactory;
     }
 
     public function handle(array $handlingSubject, array $response)
@@ -37,6 +41,16 @@ class CheckPaymentStatus implements HandlerInterface
         }
 
         $orderIncrementId = $response['reference'] ?? null;
+        $paymentModel = $this->paymentTransactionFactory->create();
+        $paymentModel->setData([
+            'order_increment_id' => $orderIncrementId,
+            'payment_link_id' => $response['id'] ?? null,
+            'request_data' => json_encode($handlingSubject),
+            'response_data' => json_encode($response),
+            'comment' => 'Payment link details by ID ' . ($response['id'] ?? 'N/A') . ': ',
+        ]);
+        $paymentModel->save();
+
         $checkoutComStatus = $response['status'] ?? null;
         $order = $this->orderFactory->create()
             ->loadByIncrementId($orderIncrementId, 'increment_id');

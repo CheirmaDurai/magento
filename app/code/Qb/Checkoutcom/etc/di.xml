@@ -61,6 +61,7 @@
             <argument name="orderCollectionFactory" xsi:type="object">Magento\Sales\Model\ResourceModel\Order\CollectionFactory</argument>
             <argument name="commandPool" xsi:type="object">Qb\Checkoutcom\Gateway\Command\CommandPool</argument>
             <argument name="logger" xsi:type="object">Psr\Log\LoggerInterface</argument>
+            <argument name="paymentTransactionFactory" xsi:type="object">Qb\Checkoutcom\Model\PaymentTransactionFactory</argument>
         </arguments>
     </type>
 </config>
