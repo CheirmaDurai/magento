@@ -5,7 +5,7 @@ namespace Qb\Checkoutcom\Gateway\Response;
 use Magento\Payment\Gateway\Response\HandlerInterface;
 use Qb\Checkoutcom\Model\PaymentTransactionFactory;
 
-class AuthorizationHandler implements HandlerInterface
+class CreatePaymentLinkHandler implements HandlerInterface
 {
     protected $paymentTransactionFactory;
 
@@ -19,7 +19,7 @@ class AuthorizationHandler implements HandlerInterface
     {
         $logger = \Magento\Framework\App\ObjectManager::getInstance()
             ->get(\Psr\Log\LoggerInterface::class);
-        $logger->info('AuthorizationHandler response: ' . print_r($response, true));
+        $logger->info('CreatePaymentLinkHandler response: ' . print_r($response, true));
 
         $paymentDO = $handlingSubject['payment'];
         $payment = $paymentDO->getPayment();

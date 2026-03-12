@@ -9,7 +9,7 @@ use Magento\Framework\Encryption\EncryptorInterface;
 use Psr\Log\LoggerInterface;
 use Qb\Checkoutcom\Model\PaymentMethod\PaymentLink;
 
-class AuthorizeRequest implements BuilderInterface
+class CreatePaymentLinkRequest implements BuilderInterface
 {
     const XML_PATH_3D_SECURE = 'payment/' . PaymentLink::METHOD_CODE . '/3d_secure_authentication';
     const XML_PATH_PROCESSING_CHANNEL_ID = 'payment/' . PaymentLink::METHOD_CODE . '/processing_channel_id';
