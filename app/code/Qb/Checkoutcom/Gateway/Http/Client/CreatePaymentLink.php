@@ -41,6 +41,7 @@ class CreatePaymentLink implements ClientInterface
 
         try {
             $apiUrl .= self::PAYMENT_LINK_ENDPOINT;
+            $this->logger->info('Payment Link creation API URL: ' . $apiUrl);
             $this->client->setUri($apiUrl);
 
             $this->client->setMethod('POST');

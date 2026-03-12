@@ -43,7 +43,7 @@ class CheckPaymentStatus implements ClientInterface
 
         try {
             $apiUrl = __('%1/payment-links/%2', rtrim($apiUrl, '/'), $paymentLinkId)->render();
-            $this->logger->info('Payment Link details URL: ' . $apiUrl);
+            $this->logger->info('Payment Link details API URL: ' . $apiUrl);
             $this->client->setUri($apiUrl);
 
             $this->client->setMethod('GET');

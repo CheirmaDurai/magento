@@ -59,7 +59,7 @@ class CheckPaymentStatus
                 ['method', 'additional_information'] // Select method and additional_information from sales_order_payment
             )
             ->where('sop.method = ?', PaymentLink::METHOD_CODE) // Filter by the specific payment method code
-            ->limit(1);
+            ->limit(10);
         $this->logger->info("Found " . count($orders) . " pending orders with payment method " . PaymentLink::METHOD_CODE);
 
         foreach ($orders as $order) {
