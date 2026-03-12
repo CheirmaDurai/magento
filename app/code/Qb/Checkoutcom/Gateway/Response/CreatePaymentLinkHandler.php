@@ -25,16 +25,16 @@ class CreatePaymentLinkHandler implements HandlerInterface
         $payment = $paymentDO->getPayment();
 
         //$logger->info('Payment data: ' . print_r($payment->getData(), true));
-
-        if (!empty($response)) {
+        $responseData = $response['response'] ?? [];
+        if (!empty($responseData)) {
             $paymentModel = $this->paymentTransactionFactory->create();
             $paymentModel->setData([
                 'order_id' => $payment->getOrder()->getId(),
                 'order_increment_id' => $payment->getOrder()->getIncrementId(),
-                'payment_link_id' => $response['id'] ?? null,
-                'request_data' => json_encode($handlingSubject),
-                'response_data' => json_encode($response),
-                'comment' => 'Payment link created with ID: ' . ($response['id'] ?? 'N/A'),
+                'payment_link_id' => $responseData['id'] ?? null,
+                'request_data' => json_encode($response['request'] ?? []),
+                'response_data' => json_encode($responseData),
+                'comment' => 'Payment link created with ID: ' . ($responseData['id'] ?? 'N/A'),
             ]);
             $paymentModel->save();
         }

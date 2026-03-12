@@ -50,13 +50,16 @@ class PaymentLink implements ClientInterface
             ]);
 
             $this->client->setRawBody(json_encode($transferObject->getBody()));
-            $this->logger->info('Payment link API URL: ' . $apiUrl);
-            $this->logger->info('PaymentLink request body: ' . print_r($transferObject->getBody(), true));
+            $this->logger->info('CreatePaymentLink link API URL: ' . $apiUrl);
+            $this->logger->info('CreatePaymentLink request body: ' . print_r($transferObject->getBody(), true));
             $response = $this->client->send();
 
-            return json_decode($response->getBody(), true);
+            return [
+                'request' => $transferObject->getBody(),
+                'response' => json_decode($response->getBody(), true),
+            ];
         } catch (\Exception $e) {
-            $this->logger->info('PaymentLink placeRequest execption: ' . $e->getMessage());
+            $this->logger->error('CreatePaymentLink placeRequest execption: ' . $e->getMessage());
         }
     }
 }

@@ -42,7 +42,7 @@
     <virtualType name="Qb\Checkoutcom\Gateway\Command\CommandPool" type="Magento\Payment\Gateway\Command\CommandPool">
         <arguments>
             <argument name="commands" xsi:type="array">
-                <item name="authorize" xsi:type="string">Qb\Checkoutcom\Gateway\Command\CreatePaymentLinkCommand</item>
+                <item name="create_payment_link" xsi:type="string">Qb\Checkoutcom\Gateway\Command\CreatePaymentLinkCommand</item>
                 <item name="check_payment_status" xsi:type="string">CheckPaymentStatusCommand</item>
             </argument>
         </arguments>

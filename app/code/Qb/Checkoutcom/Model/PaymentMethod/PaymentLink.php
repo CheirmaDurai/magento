@@ -16,6 +16,8 @@ class PaymentLink extends Adapter
     const METHOD_CODE = 'qb_checkoutcom_payment_link';
     protected $_formBlockType = \Magento\Payment\Block\Form\Cc::class;
     protected $_infoBlockType = \Magento\Payment\Block\Info::class;
+    protected $paymentDataObjectFactory;
+    protected $commandPool;
     protected $logger;
 
     public function __construct(
@@ -27,6 +29,8 @@ class PaymentLink extends Adapter
         ?CommandManagerInterface $commandExecutor = null,
         ?LoggerInterface $logger = null
     ) {
+        $this->paymentDataObjectFactory = $paymentDataObjectFactory;
+        $this->commandPool = $commandPool;
         $this->logger = $logger;
         return parent::__construct(
             $eventManager,
@@ -40,6 +44,20 @@ class PaymentLink extends Adapter
             $commandExecutor,
             $logger
         );
+    }
+
+    public function initialize($paymentAction, $stateObject)
+    {
+        $stateObject->setState(\Magento\Sales\Model\Order::STATE_PENDING_PAYMENT);
+        $stateObject->setStatus(\Magento\Sales\Model\Order::STATE_PENDING_PAYMENT);
+        $stateObject->setIsNotified(false);
+
+        $this->commandPool->get('create_payment_link')
+            ->execute([
+                'payment' => $this->paymentDataObjectFactory->create($this->getInfoInstance())
+            ]);
+        
+        return $this;
     }
 }
 

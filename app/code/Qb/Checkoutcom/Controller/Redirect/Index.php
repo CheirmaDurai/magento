@@ -35,11 +35,6 @@ class Index extends Action implements HttpGetActionInterface
         } else {
             $url = '';
         }
-        
-        $order->setState(\Magento\Sales\Model\Order::STATE_PENDING_PAYMENT)
-            ->setStatus(\Magento\Sales\Model\Order::STATE_PENDING_PAYMENT);
-
-        $order->save();
 
         if (!empty($url)) {
             echo 'Redirecting to payment page... If you are not redirected automatically, click <a href="' . $url . '">here</a>.';
